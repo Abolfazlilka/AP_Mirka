@@ -19,13 +19,9 @@
 
 # Compiled Dynamic libraries
 *.so
+*.so.*
 *.dylib
 *.dll
-*.so.*
-
-# Fortran module files
-*.mod
-*.smod
 
 # Compiled Static libraries
 *.lai
@@ -42,6 +38,7 @@
 [Bb]uild/
 [Bb]uild-*/
 cmake-build-*/
+build/
 
 # CMake generated files
 CMakeFiles/
@@ -60,9 +57,27 @@ compile_commands.json
 # vcpkg
 vcpkg_installed/
 
-# debug information files
+# Debug information files
 *.dwo
 
-# test output & cache
+# Test output & cache
 Testing/
 .cache/
+
+# CLion / JetBrains
+.idea/
+
+# VS Code
+.vscode/
+
+# Visual Studio
+.vs/
+*.sln
+*.vcxproj*
+*.user
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
