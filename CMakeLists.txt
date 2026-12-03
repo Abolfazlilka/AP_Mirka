@@ -1,3 +1,4 @@
+
 cmake_minimum_required(VERSION 3.16)
 
 project(LinuxSimulator LANGUAGES CXX)
@@ -8,8 +9,20 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(linux_simulator
         src/main.cpp
-        include/shell/Tokenizer.hpp
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
         src/shell/tokenizer.cpp
 )
 
+add_executable(test
+        tests/FileSystemTest.cpp
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
+)
+
 target_include_directories(linux_simulator PRIVATE include)
+target_include_directories(test PRIVATE include)
