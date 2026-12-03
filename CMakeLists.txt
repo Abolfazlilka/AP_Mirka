@@ -11,5 +11,6 @@ add_executable(linux_simulator
         src/filesystem/Node.cpp
         src/filesystem/File.cpp
         src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
 )
 target_include_directories(linux_simulator PRIVATE include)
