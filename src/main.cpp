@@ -1,7 +1,32 @@
 #include <iostream>
+#include <string>
+#include <vector>
+#include "shell/Tokenizer.hpp"
 
-int main()
-{
-    std::cout << "Hello, World!" << std::endl;
+int main() {
+    
+    std::string input;
+
+    while (true) {
+
+        std::cout << "Mirka $ ";
+
+        if (!std::getline(std::cin, input)) {
+            break;
+        }
+
+        if (input == "exit") {
+            break;
+        }
+
+        auto tokens = Tokenizer::tokenize(input);
+
+        std::cout << "Token count: " << tokens.size() << '\n';
+
+        for (const auto &token : tokens) {
+            std::cout << "[" << token << "]\n";
+        }
+    }
+
     return 0;
 }
