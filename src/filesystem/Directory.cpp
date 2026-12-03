@@ -1,0 +1,40 @@
+#include "filesystem/Directory.hpp"
+#include <stdexcept>
+#include <utility>
+
+std::size_t Directory::getSize() const {
+    return 4096;
+}
+
+void Directory::addChild(const std::string &name, std::shared_ptr<Node> child) {
+    auto res = this->children.try_emplace(name, std::move(child));
+    if (!res.second) {
+        throw std::runtime_error("Directory already exists");
+    }
+    else {
+        res.first->second->setParent(this);
+    }
+}
+
+std::shared_ptr<Node> Directory::removeChild(const std::string &name) {
+    auto res = this->children.find(name);
+    if (res != this->children.end()) {
+        std::shared_ptr<Node> tempChild = res->second;
+        tempChild->setParent(nullptr);
+        this->children.erase(res);
+        return tempChild;
+    }
+    else {
+        throw std::runtime_error("Directory does not exist");
+    }
+}
+
+std::shared_ptr<Node> Directory::findChild(const std::string &name) const {
+    auto res = this->children.find(name);
+    if (res != this->children.end()) {
+        return res->second;
+    }
+    else {
+        throw std::runtime_error("Directory does not found");
+    }
+}

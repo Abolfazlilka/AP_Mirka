@@ -9,5 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(linux_simulator
         src/main.cpp
         src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
 )
 target_include_directories(linux_simulator PRIVATE include)
