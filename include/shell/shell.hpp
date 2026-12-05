@@ -1,6 +1,9 @@
 #pragma once
-#include <iostream>
+#include <istream>
 #include <ostream>
+#include <string>
+#include <vector>
+
 class Shell {
 private:
     std::istream& input;
@@ -8,5 +11,5 @@ private:
 
 public:
     Shell(std::istream& input, std::ostream& output);
-    void run() const;
+    void run() ;
 };

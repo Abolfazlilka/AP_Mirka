@@ -1,16 +1,11 @@
-#include <ostream>
-
 #include "shell/Shell.hpp"
 #include "shell/Tokenizer.hpp"
-
-#include <string>
-#include <vector>
 
 Shell::Shell(std::istream &input, std::ostream &output)
     : input(input), output(output) {
 }
 
-void Shell::run() const {
+void Shell::run() {
     std::string line;
 
     while (true) {

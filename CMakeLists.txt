@@ -14,7 +14,7 @@ add_executable(linux_simulator
         src/filesystem/Directory.cpp
         src/filesystem/FileSystem.cpp
         src/shell/tokenizer.cpp
-        include/shell/sell.hpp
+        include/shell/shell.hpp
         src/shell/shell.cpp
 )
 
