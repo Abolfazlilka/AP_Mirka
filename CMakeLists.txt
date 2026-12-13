@@ -16,6 +16,8 @@ add_executable(linux_simulator
         src/shell/tokenizer.cpp
         include/shell/shell.hpp
         src/shell/shell.cpp
+        include/commands/command.hpp
+        src/commands/command.cpp
 )
 
 add_executable(test
