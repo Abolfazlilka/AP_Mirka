@@ -18,6 +18,8 @@ add_executable(linux_simulator
         src/shell/shell.cpp
         include/commands/command.hpp
         src/commands/command.cpp
+        include/core/context.hpp
+        src/core/context.cpp
 )
 
 add_executable(test
