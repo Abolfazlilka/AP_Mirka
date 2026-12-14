@@ -38,3 +38,13 @@ std::shared_ptr<Node> Directory::findChild(const std::string &name) const {
         throw std::runtime_error("Directory does not found");
     }
 }
+
+
+std::shared_ptr<Node> Directory::findChildByAddress(const Node *address) const {
+    for (auto it = this->children.begin(); it != this->children.end(); ++it) {
+        if (it->second.get() == address) {
+            return it->second;
+        }
+    }
+    throw std::runtime_error("Child does not exist");
+}
