@@ -38,3 +38,12 @@ std::shared_ptr<Node> Directory::findChild(const std::string &name) const {
         throw std::runtime_error("Directory does not found");
     }
 }
+std::string Directory::getChildName(const Node* child) const {
+    for (const auto& [name, node] : this->children) {
+        if (node.get() == child) {
+            return name;
+        }
+    }
+
+    throw std::runtime_error("Child not found");
+}
