@@ -1,24 +1,90 @@
 #include "shell/Shell.hpp"
-#include "shell/Tokenizer.hpp"
 
-Shell::Shell(std::istream &input, std::ostream &output)
-    : input(input), output(output) {
+Shell::Shell(Context& ctx)
+    : context(ctx) {
+    // registerCommand("mv", new MvCommand());
+    // registerCommand("ls", new LsCommand());
+    // registerCommand("rm", new RmCommand());
+
+}
+
+Shell::~Shell() {
+    for (auto& item : commands) {
+        delete item.second;
+    }
+}
+
+std::string Shell::generatePrompt() const {
+    std::string path = context.getFileSystem().getCurrentPath();
+    std::string home = "/home/ali";
+
+    if (path == home) {
+        path = "~";
+    }
+    else if (path.find(home + "/") == 0) {
+        path = "~" + path.substr(home.size());
+    }
+
+    return userName +"@linux-sim:" + path + "$ ";
+}
+
+void Shell::registerCommand(const std::string& name, Command* cmd) {
+    auto it = commands.find(name);
+
+    if (it != commands.end()) {
+        if (it->second != cmd) {
+            delete it->second;
+            it->second = cmd;
+        }
+    } else {
+        commands[name] = cmd;
+    }
 }
 
 void Shell::run() {
     std::string line;
 
-    while (true) {
-        output << "Mirka@linux-sim:~$ " << std::flush;
+    auto& input = context.getInput();
+    auto& output = context.getOutput();
+
+    while (context.isRunning()) {
+
+        output << generatePrompt() << std::flush;
+
         if (!std::getline(input, line)) {
+            context.stop();
             break;
         }
-        std::vector<std::string> tokens = Tokenizer::tokenize(line);
-        if (tokens.empty()) {
-            continue;
+
+        try {
+            auto tokens = Tokenizer::tokenize(line);
+
+            if (tokens.empty()) {
+                continue;
+            }
+
+            std::string commandName = tokens[0];
+
+            std::vector<std::string> args;
+
+            for (std::size_t i = 1; i < tokens.size(); i++) {
+                args.push_back(tokens[i]);
+            }
+
+            auto it = commands.find(commandName);
+
+            if (it == commands.end()) {
+                output << "bash: " << commandName
+                       << ": command not found\n";
+                continue;
+            }
+
+            Command* command = it->second;
+
+            command->execute(args, context);
         }
-        for (const auto &token: tokens) {
-            output << "[" << token << "]" << '\n';
+        catch (const std::exception& e) {
+            output << e.what() << '\n';
         }
     }
 }

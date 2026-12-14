@@ -15,7 +15,7 @@ std::istream &Context::getInput() {
 }
 std::ostream &Context::getOutput() {
     return output;
-}
+}   
 bool Context::isRunning() const {
     return running;
 }

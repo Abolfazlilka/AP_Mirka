@@ -1,15 +1,25 @@
 #pragma once
-#include <istream>
-#include <ostream>
+#include "core/context.hpp"
+#include "commands/command.hpp"
+#include "shell/Tokenizer.hpp"
+#include <map>
 #include <string>
-#include <vector>
 
 class Shell {
 private:
-    std::istream& input;
-    std::ostream& output;
+    Context &context;
+    std::map<std::string, Command *> commands;
+    void registerCommand(
+        const std::string &name,
+        Command *command
+    );
+    std::string userName = "Mirka"
 
 public:
-    Shell(std::istream& input, std::ostream& output);
-    void run() ;
+    explicit Shell(Context &context);
+    ~Shell();
+    Shell(const Shell &) = delete;
+    Shell &operator=(const Shell &) = delete;
+    std::string generatePrompt() const;
+    void run();
 };

@@ -1,8 +1,6 @@
 #pragma once
-
 #include <iostream>
-
-class FileSystem;
+#include "filesystem/FileSystem.hpp"
 
 class Context {
 private:
