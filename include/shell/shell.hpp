@@ -13,7 +13,7 @@ private:
         const std::string &name,
         Command *command
     );
-    std::string userName = "Mirka"
+    std::string userName = "Mirka";
 
 public:
     explicit Shell(Context &context);

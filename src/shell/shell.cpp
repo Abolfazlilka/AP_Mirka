@@ -1,4 +1,4 @@
-#include "shell/Shell.hpp"
+#include "shell/shell.hpp"
 
 Shell::Shell(Context& ctx)
     : context(ctx) {
