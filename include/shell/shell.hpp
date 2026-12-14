@@ -21,5 +21,6 @@ public:
     Shell(const Shell &) = delete;
     Shell &operator=(const Shell &) = delete;
     std::string generatePrompt() const;
+    void tildeExpansion(std::vector<std::string>& args) const;
     void run();
 };

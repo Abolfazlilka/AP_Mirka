@@ -41,6 +41,18 @@ void Shell::registerCommand(const std::string& name, Command* cmd) {
     }
 }
 
+void Shell::tildeExpansion(std::vector<std::string>& args) const {
+
+    for (auto& arg : args) {
+        if (arg == "~") {
+            arg = "/home/ali";
+        }
+        else if (arg.find("~/") == 0) {
+            arg = "/home/ali" + arg.substr(1);
+        }
+    }
+}
+
 void Shell::run() {
     std::string line;
 
@@ -70,6 +82,8 @@ void Shell::run() {
             for (std::size_t i = 1; i < tokens.size(); i++) {
                 args.push_back(tokens[i]);
             }
+            
+            tildeExpansion(args);
 
             auto it = commands.find(commandName);
 
