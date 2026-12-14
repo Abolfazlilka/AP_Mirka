@@ -14,14 +14,16 @@ add_executable(linux_simulator
         src/filesystem/Directory.cpp
         src/filesystem/FileSystem.cpp
         src/shell/tokenizer.cpp
+        src/filesystem/PathResolver.cpp
 )
 
 add_executable(test
-        tests/FileSystemTest.cpp
+        tests/PathResolverTest.cpp
         src/filesystem/Node.cpp
         src/filesystem/File.cpp
         src/filesystem/Directory.cpp
         src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)
