@@ -13,6 +13,7 @@ public:
     void addChild(const std::string& name, std::shared_ptr<Node> child);
     std::shared_ptr<Node> removeChild(const std::string& name);
     std::shared_ptr<Node> findChild(const std::string& name) const;
+    std::string getChildName(const Node* child) const;
 
 private:
     std::map<std::string, std::shared_ptr<Node>> children;

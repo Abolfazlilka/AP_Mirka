@@ -162,3 +162,26 @@ void FileSystem::initialize() {
     // Set initial working directory
     this->currentDirectory = ali;
 }
+std::string FileSystem::getCurrentPath() const {
+    std::string path;
+
+    Directory* current = this->currentDirectory.get();
+
+    while (current != this->rootDirectory.get()) {
+        if (current == nullptr) {
+            throw std::runtime_error("Invalid directory");
+        }
+
+        Directory* parent = current->getParent();
+
+        if (parent == nullptr) {
+            throw std::runtime_error("Invalid directory path");
+        }
+
+        path = "/" + parent->getChildName(current) + path;
+
+        current = parent;
+    }
+
+    return path.empty() ? "/" : path;
+}
