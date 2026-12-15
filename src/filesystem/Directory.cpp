@@ -8,6 +8,7 @@ std::size_t Directory::getSize() const {
 
 void Directory::addChild(const std::string &name, std::shared_ptr<Node> child) {
     auto res = this->children.try_emplace(name, std::move(child));
+
     if (!res.second) {
         throw std::runtime_error("Directory already exists");
     }
@@ -18,6 +19,7 @@ void Directory::addChild(const std::string &name, std::shared_ptr<Node> child) {
 
 std::shared_ptr<Node> Directory::removeChild(const std::string &name) {
     auto res = this->children.find(name);
+
     if (res != this->children.end()) {
         std::shared_ptr<Node> tempChild = res->second;
         tempChild->setParent(nullptr);
@@ -31,6 +33,7 @@ std::shared_ptr<Node> Directory::removeChild(const std::string &name) {
 
 std::shared_ptr<Node> Directory::findChild(const std::string &name) const {
     auto res = this->children.find(name);
+
     if (res != this->children.end()) {
         return res->second;
     }
@@ -38,6 +41,17 @@ std::shared_ptr<Node> Directory::findChild(const std::string &name) const {
         throw std::runtime_error("Directory does not found");
     }
 }
+
+std::shared_ptr<Node> Directory::findChildByAddress(const Node *address) const {
+    for (auto it = this->children.begin(); it != this->children.end(); ++it) {
+        if (it->second.get() == address) {
+            return it->second;
+        }
+    }
+
+    throw std::runtime_error("Child does not exist");
+}
+
 std::string Directory::getChildName(const Node* child) const {
     for (const auto& [name, node] : this->children) {
         if (node.get() == child) {

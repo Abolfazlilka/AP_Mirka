@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.16)
 
 project(LinuxSimulator LANGUAGES CXX)
@@ -9,25 +8,31 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(linux_simulator
         src/main.cpp
+
         src/filesystem/Node.cpp
         src/filesystem/File.cpp
         src/filesystem/Directory.cpp
         src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
+
         src/shell/tokenizer.cpp
         include/shell/shell.hpp
         src/shell/shell.cpp
+
         include/commands/command.hpp
         src/commands/command.cpp
+
         include/core/context.hpp
         src/core/context.cpp
 )
 
 add_executable(test
-        tests/FileSystemTest.cpp
+        tests/PathResolverTest.cpp
         src/filesystem/Node.cpp
         src/filesystem/File.cpp
         src/filesystem/Directory.cpp
         src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)
