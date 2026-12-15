@@ -5,6 +5,8 @@
 #include <cstddef>
 #include <map>
 #include <memory>
+#include <vector>
+
 #include "filesystem/Node.hpp"
 
 class Directory : public Node {
@@ -15,6 +17,7 @@ public:
     std::shared_ptr<Node> findChild(const std::string& name) const;
     std::shared_ptr<Node> findChildByAddress(const Node* address) const;
     std::string getChildName(const Node* child) const;
+    std::vector<std::string> getChild() const;
 
 private:
     std::map<std::string, std::shared_ptr<Node>> children;

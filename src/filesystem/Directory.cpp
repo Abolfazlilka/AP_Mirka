@@ -61,3 +61,12 @@ std::string Directory::getChildName(const Node* child) const {
 
     throw std::runtime_error("Child not found");
 }
+
+
+std::vector<std::string> Directory::getChild() const {
+    std::vector<std::string> res;
+    for (const auto& [name, node] : this->children) {
+        res.push_back(name);
+    }
+    return res;
+}
