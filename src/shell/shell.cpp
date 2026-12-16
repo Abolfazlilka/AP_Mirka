@@ -1,10 +1,13 @@
 #include "shell/shell.hpp"
 
+#include "commands/PwdCommand.hpp"
+
 Shell::Shell(Context& ctx)
     : context(ctx) {
     // registerCommand("mv", new MvCommand());
     // registerCommand("ls", new LsCommand());
     // registerCommand("rm", new RmCommand());
+    registerCommand("pwd", new PwdCommand());
 
 }
 
