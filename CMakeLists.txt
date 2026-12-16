@@ -24,15 +24,18 @@ add_executable(linux_simulator
 
         include/core/context.hpp
         src/core/context.cpp
+        src/commands/PwdCommand.cpp
 )
 
 add_executable(test
-        tests/PathResolverTest.cpp
+        tests/PwdCommandTest.cpp
         src/filesystem/Node.cpp
         src/filesystem/File.cpp
         src/filesystem/Directory.cpp
         src/filesystem/FileSystem.cpp
         src/filesystem/PathResolver.cpp
+        src/commands/PwdCommand.cpp
+        src/core/context.cpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)
