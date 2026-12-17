@@ -2,6 +2,7 @@
 #include "core/context.hpp"
 #include "commands/command.hpp"
 #include "shell/Tokenizer.hpp"
+#include "shell/Wildcard.hpp"
 #include <map>
 #include <string>
 

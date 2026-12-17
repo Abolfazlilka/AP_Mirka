@@ -84,6 +84,7 @@ void Shell::run() {
             }
             
             tildeExpansion(args);
+            wildcard::expand(args, context.getFileSystem());
 
             auto it = commands.find(commandName);
 
