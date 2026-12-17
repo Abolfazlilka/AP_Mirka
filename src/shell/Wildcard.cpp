@@ -24,6 +24,9 @@ bool wildcard::matchRecursive(const std::string &pattern, const std::string &dir
     if (pattern[p] == '[' && r < directoryName.length()) {
         std::size_t closingBracket = pattern.find(']', p + 1);
         if (closingBracket == std::string::npos) {
+            if (directoryName[r] == '[') {
+                return matchRecursive(pattern, directoryName, p + 1, r + 1);
+            }
             return false;
         }
         bool negated = (p + 1 < closingBracket && pattern[p + 1] == '!');
