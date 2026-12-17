@@ -18,6 +18,8 @@ add_executable(linux_simulator
         src/shell/tokenizer.cpp
         include/shell/shell.hpp
         src/shell/shell.cpp
+        include/shell/Wildcard.hpp
+        src/shell/Wildcard.cpp
 
         include/commands/command.hpp
         src/commands/command.cpp
@@ -28,8 +30,8 @@ add_executable(linux_simulator
         src/commands/CdCommand.cpp
 )
 
-add_executable(test
-        tests/CdCommandTest.cpp
+add_executable(path_resolver_test
+        tests/PathResolverTest.cpp
         src/filesystem/Node.cpp
         src/filesystem/File.cpp
         src/filesystem/Directory.cpp
@@ -40,5 +42,16 @@ add_executable(test
         src/core/context.cpp
 )
 
+add_executable(wildcard_test
+        tests/WildcardTest.cpp
+        src/shell/Wildcard.cpp
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
+)
+
 target_include_directories(linux_simulator PRIVATE include)
-target_include_directories(test PRIVATE include)
+target_include_directories(path_resolver_test PRIVATE include)
+target_include_directories(wildcard_test PRIVATE include)
