@@ -1,0 +1,95 @@
+name: Telegram Reports
+"on":
+  push:
+    branches: ['**']
+  pull_request:
+    types: [opened, reopened, closed, ready_for_review]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    if: github.event.deleted != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send Telegram notification
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TOPIC: ${{ vars.TELEGRAM_TOPIC_ID }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        shell: python
+        run: |
+          import json, os, urllib.request, urllib.error
+          env = os.environ
+          token, chat = env['TOKEN'], env['CHAT']
+          if (env['GITHUB_EVENT_NAME'] == 'pull_request' and not token):
+              print('Skipping PR with unavailable secrets.')
+              raise SystemExit(0)
+          if not token or not chat:
+              raise SystemExit('Telegram secrets missing or unavailable for this event.')
+          with open(env['GITHUB_EVENT_PATH']) as f:
+              event = json.load(f)
+          kind = env['GITHUB_EVENT_NAME']
+          repo = env['GITHUB_REPOSITORY']
+          url = env['GITHUB_SERVER_URL'] + '/' + repo
+          from html import escape
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          def clean(value, limit=100):
+              s = ' '.join(str(value).split())
+              return escape(s[:limit] + ('…' if len(s)>limit else ''), quote=False)
+          def code(s):
+              return '<code>' + clean(s) + '</code>'
+          base = url
+          lines = []
+          action = event.get('action')
+          if kind == 'push':
+              title = '🌱 شاخه ساخته شد' if event.get('created') else ('⚠️ فورس پوش' if event.get('forced') else '🚀 به‌روزرسانی کد')
+              commits = event.get('commits', [])
+              lines.append('شاخه  ' + code(env['GITHUB_REF_NAME']))
+              if commits:
+                  lines.append(f"\n<b>کامیت‌های این پوش · {len(commits)}{'+' if len(commits)>=2048 else ''}</b>")
+                  for c in commits[-5:][::-1]:
+                      subject = (c['message'].strip().splitlines() or ['بدون عنوان'])[0]
+                      lines.append(f"• {code(c['id'][:7])}  {clean(subject, 85)}")
+                  if len(commits)>5:
+                      lines.append(f'و {len(commits)-5} کامیت دیگر')
+              url = event.get('compare') or base + '/commit/' + env['GITHUB_SHA']
+              button = 'مشاهدهٔ تغییرات'
+          elif kind == 'pull_request':
+              p = event['pull_request']
+              title = '🟣 ادغام انجام شد' if p.get('merged') else {'opened':'🔵 درخواست ادغام جدید','reopened':'🔵 درخواست دوباره باز شد','closed':'⚪ درخواست بدون ادغام بسته شد','ready_for_review':'👀 آمادهٔ بازبینی'}[action]
+              lines = [f"#{event['number']}  {clean(p['title'],180)}", code(p['head']['ref']+' → '+p['base']['ref'])]
+              if all(k in p for k in ('changed_files','additions','deletions')):
+                  lines.append(f"{p['changed_files']} فایل  ·  <code>+{p['additions']} / -{p['deletions']}</code> خط")
+              button, url = 'مشاهدهٔ درخواست', p['html_url']
+          elif kind == 'release':
+              r = event['release']
+              title = '🧪 پیش‌انتشار' if r.get('prerelease') else '📦 انتشار نسخهٔ جدید'
+              lines = [code(r['tag_name']), clean(r.get('name') or '',150), clean(r.get('body') or '',350)]
+              button, url = 'یادداشت‌های انتشار', r['html_url']
+          else:
+              title = '✅ اتصال تلگرام برقرار است'
+              lines = ['این پیام برای آزمایش ارسال شد.', 'شاخه  ' + code(env['GITHUB_REF_NAME'])]
+              button, url = 'جزئیات اجرا', base + '/actions/runs/' + env['GITHUB_RUN_ID']
+          stamp = datetime.now(ZoneInfo('Asia/Tehran')).strftime('%Y-%m-%d · %H:%M')
+          message = '\n'.join([f'<b>{title}</b>',code(repo),'',*lines,'',f"👤 {clean(env['GITHUB_ACTOR'])}  ·  {stamp} تهران"])
+          keyboard = [[dict(text=button,url=url),dict(text='مخزن',url=base)]]
+          payload = dict(chat_id=chat,text=message,parse_mode='HTML',reply_markup=dict(inline_keyboard=keyboard),link_preview_options={'is_disabled':True})
+          if env.get('TOPIC'):
+              payload['message_thread_id'] = int(env['TOPIC'])
+          request = urllib.request.Request(
+              f'https://api.telegram.org/bot{token}/sendMessage',
+              data=json.dumps(payload).encode(), headers={'Content-Type':'application/json'})
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  if not json.load(response)['ok']:
+                      raise SystemExit('Telegram rejected message.')
+          except urllib.error.HTTPError as error:
+              raise SystemExit(f'Telegram HTTP {error.code}. Check token, chat ID and bot permissions.')
+          except (OSError, ValueError):
+              raise SystemExit('Telegram connection or response error.')
