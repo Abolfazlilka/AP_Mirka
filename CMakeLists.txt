@@ -25,16 +25,18 @@ add_executable(linux_simulator
         include/core/context.hpp
         src/core/context.cpp
         src/commands/PwdCommand.cpp
+        src/commands/CdCommand.cpp
 )
 
 add_executable(test
-        tests/PwdCommandTest.cpp
+        tests/CdCommandTest.cpp
         src/filesystem/Node.cpp
         src/filesystem/File.cpp
         src/filesystem/Directory.cpp
         src/filesystem/FileSystem.cpp
         src/filesystem/PathResolver.cpp
         src/commands/PwdCommand.cpp
+        src/commands/CdCommand.cpp
         src/core/context.cpp
 )
 
