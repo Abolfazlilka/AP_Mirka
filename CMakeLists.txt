@@ -26,10 +26,11 @@ add_executable(linux_simulator
         src/core/context.cpp
         src/commands/PwdCommand.cpp
         src/commands/CdCommand.cpp
+        src/commands/LsCommand.cpp
 )
 
 add_executable(test
-        tests/CdCommandTest.cpp
+        tests/LsCommandTest.cpp
         src/filesystem/Node.cpp
         src/filesystem/File.cpp
         src/filesystem/Directory.cpp
@@ -38,6 +39,7 @@ add_executable(test
         src/commands/PwdCommand.cpp
         src/commands/CdCommand.cpp
         src/core/context.cpp
+        src/commands/LsCommand.cpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)
