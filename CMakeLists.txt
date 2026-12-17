@@ -18,6 +18,8 @@ add_executable(linux_simulator
         src/shell/tokenizer.cpp
         include/shell/shell.hpp
         src/shell/shell.cpp
+        include/shell/Wildcard.hpp
+        src/shell/Wildcard.cpp
 
         include/commands/command.hpp
         src/commands/command.cpp
