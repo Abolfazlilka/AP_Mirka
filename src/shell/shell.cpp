@@ -2,6 +2,7 @@
 
 #include "commands/PwdCommand.hpp"
 #include "commands/CdCommand.hpp"
+#include "commands/LsCommand.hpp"
 
 Shell::Shell(Context& ctx)
     : context(ctx) {
@@ -10,6 +11,7 @@ Shell::Shell(Context& ctx)
     // registerCommand("rm", new RmCommand());
     registerCommand("pwd", new PwdCommand());
     registerCommand("cd", new CdCommand());
+    registerCommand("ls", new LsCommand());
 
 }
 
