@@ -1,10 +1,10 @@
 #pragma once
-#include "filesystem/FileSystem.hpp"
 #include "filesystem/PathResolver.hpp"
-#include  "filesystem/Directory.hpp"
-#include <string>
-#include <vector>
-
+#include "filesystem/Directory.hpp"
+#include <algorithm>
+#include <memory>
+#include <stdexcept>
+#include <utility>
 class FileSystem;
 
 class wildcard {

@@ -72,7 +72,7 @@ void wildcard::expand(std::vector<std::string> &args, const FileSystem &fs) {
     std::vector<std::string> expandedArgs;
     PathResolver pResolver(fs);
 
-    for (const auto &arg: args) {
+    for (const auto &arg : args) {
         if (hasWildcard(arg)) {
             auto lastSlash = arg.find_last_of('/');
             std::string directoryPath;
@@ -85,25 +85,59 @@ void wildcard::expand(std::vector<std::string> &args, const FileSystem &fs) {
                 directoryPath = ".";
                 pattern = arg;
             }
-            try {
-                std::shared_ptr<Node> nodePath = pResolver.resolve(directoryPath);
-                std::shared_ptr<Directory> directory = std::dynamic_pointer_cast<Directory>(nodePath);
-                if (!directory) {
-                    expandedArgs.push_back(arg);
-                    continue;
-                }
-                std::vector<std::string> childDic = directory->getChild();
-                for (const auto &child: childDic) {
-                    if ((!child.empty() && !pattern.empty()) && child[0] == '.' && pattern[0] != '.') {
-                        continue;
-                    }
-                }
-            } catch (...) {
+            if (hasWildcard(directoryPath)) {
                 expandedArgs.push_back(arg);
                 continue;
             }
+            std::shared_ptr<Node> nodePath;
+
+            try {
+                nodePath = pResolver.resolve(directoryPath);
+            } catch (const std::runtime_error &) {
+                expandedArgs.push_back(arg);
+                continue;
+            }
+
+            std::shared_ptr<Directory> directory = std::dynamic_pointer_cast<Directory>(nodePath);
+
+            if (!directory) {
+                expandedArgs.push_back(arg);
+                continue;
+            }
+
+            std::vector<std::string> childDic = directory->getChild();
+            std::vector<std::string> matches;
+
+            for (const auto &child : childDic) {
+                if (!child.empty() && !pattern.empty() &&
+                    child[0] == '.' && pattern[0] != '.') {
+                    continue;
+                }
+
+                if (match(pattern, child)) {
+                    matches.push_back(child);
+                }
+            }
+
+            if (matches.empty()) {
+                expandedArgs.push_back(arg);
+                continue;
+            }
+
+            std::sort(matches.begin(), matches.end());
+
+            for (const auto &matchName : matches) {
+                if (lastSlash == std::string::npos) {
+                    expandedArgs.push_back(matchName);
+                } else {
+                    expandedArgs.push_back(directoryPath + matchName);
+                }
+            }
+
         } else {
             expandedArgs.push_back(arg);
         }
     }
+
+    args = std::move(expandedArgs);
 }
