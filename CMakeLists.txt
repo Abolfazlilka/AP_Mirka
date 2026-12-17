@@ -28,6 +28,8 @@ add_executable(linux_simulator
         src/core/context.cpp
         src/commands/PwdCommand.cpp
         src/commands/CdCommand.cpp
+        include/commands/ExitCommand.hpp
+        src/commands/ExitCommand.cpp
 )
 
 add_executable(path_resolver_test
