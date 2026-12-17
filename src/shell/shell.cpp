@@ -12,6 +12,7 @@ Shell::Shell(Context& ctx)
     registerCommand("pwd", new PwdCommand());
     registerCommand("cd", new CdCommand());
     registerCommand("ls", new LsCommand());
+    registerCommand("exit", new ExitCommand());
 
 }
 
@@ -91,6 +92,7 @@ void Shell::run() {
             }
             
             tildeExpansion(args);
+            wildcard::expand(args, context.getFileSystem());
 
             auto it = commands.find(commandName);
 

@@ -1,3 +1,4 @@
+
 cmake_minimum_required(VERSION 3.16)
 
 project(LinuxSimulator LANGUAGES CXX)
@@ -16,31 +17,81 @@ add_executable(linux_simulator
         src/filesystem/PathResolver.cpp
 
         src/shell/tokenizer.cpp
-        include/shell/shell.hpp
         src/shell/shell.cpp
+        src/shell/Wildcard.cpp
 
-        include/commands/command.hpp
         src/commands/command.cpp
-
-        include/core/context.hpp
-        src/core/context.cpp
         src/commands/PwdCommand.cpp
         src/commands/CdCommand.cpp
         src/commands/LsCommand.cpp
+        src/commands/ExitCommand.cpp
+
+        src/core/context.cpp
 )
 
-add_executable(test
-        tests/LsCommandTest.cpp
+target_include_directories(linux_simulator PRIVATE include)
+
+add_executable(path_resolver_test
+        tests/PathResolverTest.cpp
+
         src/filesystem/Node.cpp
         src/filesystem/File.cpp
         src/filesystem/Directory.cpp
         src/filesystem/FileSystem.cpp
         src/filesystem/PathResolver.cpp
+
         src/commands/PwdCommand.cpp
         src/commands/CdCommand.cpp
+
         src/core/context.cpp
-        src/commands/LsCommand.cpp
 )
 
-target_include_directories(linux_simulator PRIVATE include)
-target_include_directories(test PRIVATE include)
+target_include_directories(path_resolver_test PRIVATE include)
+
+add_executable(ls_test
+        tests/LsCommandTest.cpp
+
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
+
+        src/commands/command.cpp
+        src/commands/LsCommand.cpp
+        src/core/context.cpp
+)
+
+target_include_directories(ls_test PRIVATE include)
+
+add_executable(wildcard_test
+        tests/WildcardTest.cpp
+
+        src/shell/Wildcard.cpp
+
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
+)
+
+target_include_directories(wildcard_test PRIVATE include)
+
+
+add_executable(exit_test
+        tests/ExitCommandTest.cpp
+
+        src/commands/ExitCommand.cpp
+        src/commands/command.cpp
+
+        src/core/context.cpp
+
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
+)
+
+target_include_directories(exit_test PRIVATE include)
