@@ -10,6 +10,7 @@ Shell::Shell(Context& ctx)
     // registerCommand("rm", new RmCommand());
     registerCommand("pwd", new PwdCommand());
     registerCommand("cd", new CdCommand());
+    registerCommand("exit", new ExitCommand());
 
 }
 
