@@ -26,6 +26,8 @@ add_executable(linux_simulator
 
         include/core/context.hpp
         src/core/context.cpp
+        src/commands/PwdCommand.cpp
+        src/commands/CdCommand.cpp
 )
 
 add_executable(path_resolver_test
@@ -35,6 +37,9 @@ add_executable(path_resolver_test
         src/filesystem/Directory.cpp
         src/filesystem/FileSystem.cpp
         src/filesystem/PathResolver.cpp
+        src/commands/PwdCommand.cpp
+        src/commands/CdCommand.cpp
+        src/core/context.cpp
 )
 
 add_executable(wildcard_test
