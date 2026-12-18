@@ -2,6 +2,7 @@
 
 #include "commands/PwdCommand.hpp"
 #include "commands/CdCommand.hpp"
+#include "commands/FileCommand.hpp"
 #include "commands/LsCommand.hpp"
 
 Shell::Shell(Context& ctx)
@@ -13,6 +14,7 @@ Shell::Shell(Context& ctx)
     registerCommand("cd", new CdCommand());
     registerCommand("ls", new LsCommand());
     registerCommand("exit", new ExitCommand());
+    registerCommand("file", new FileCommand());
 
 }
 
