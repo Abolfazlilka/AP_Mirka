@@ -27,6 +27,7 @@ add_executable(linux_simulator
         src/commands/ExitCommand.cpp
 
         src/core/context.cpp
+        src/commands/FileCommand.cpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)
@@ -95,3 +96,21 @@ add_executable(exit_test
 )
 
 target_include_directories(exit_test PRIVATE include)
+
+add_executable(file_test
+        tests/FileCommandTest.cpp
+
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
+        src/commands/FileCommand.cpp
+        src/commands/command.cpp
+
+        src/core/context.cpp
+)
+
+target_include_directories(file_test PRIVATE include)
+
+
