@@ -11,3 +11,7 @@ void PwdCommand::execute(const std::vector<std::string>& args, Context& context)
     std::string s = context.getFileSystem().getCurrentPath();
     context.getOutput() << s << "\n";
 }
+
+std::string PwdCommand::getDescription() const {
+    return "Print the current working directory.";
+}

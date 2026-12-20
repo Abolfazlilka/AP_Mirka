@@ -167,3 +167,8 @@ void NanoCommand::execute(const std::vector<std::string>& args,Context& context)
 
     context.getOutput() << "[nano] saved '" << fileName << "' (" << file->getSize() << " bytes)" << '\n';
 }
+
+
+std::string NanoCommand::getDescription() const {
+    return "Create or append text to a file.";
+}

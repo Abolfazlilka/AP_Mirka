@@ -38,3 +38,8 @@ void CdCommand::execute(const std::vector<std::string>& args, Context& context) 
     }
 
 }
+
+
+std::string CdCommand::getDescription() const {
+    return "Change the current working directory.";
+}

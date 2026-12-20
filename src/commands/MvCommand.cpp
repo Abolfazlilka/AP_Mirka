@@ -310,3 +310,8 @@ void MvCommand::execute(const std::vector<std::string>& args, Context& context) 
         }
     }
 }
+
+
+std::string MvCommand::getDescription() const {
+    return "Move or rename files and directories.";
+}
