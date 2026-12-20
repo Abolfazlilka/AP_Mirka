@@ -1,4 +1,6 @@
+```cpp
 #include "shell/shell.hpp"
+#include "core/Colors.hpp"
 
 #include "commands/PwdCommand.hpp"
 #include "commands/CdCommand.hpp"
@@ -7,6 +9,7 @@
 #include "commands/MvCommand.hpp"
 #include "commands/NanoCommand.hpp"
 #include "commands/HelpCommand.hpp"
+#include "commands/ClearCommand.hpp"
 
 Shell::Shell(Context& ctx)
     : context(ctx) {
@@ -19,7 +22,7 @@ Shell::Shell(Context& ctx)
     registerCommand("mv", new MvCommand());
     registerCommand("nano", new NanoCommand());
     registerCommand("help", new HelpCommand(commands));
-
+    registerCommand("clear", new ClearCommand());
 }
 
 Shell::~Shell() {
@@ -30,16 +33,29 @@ Shell::~Shell() {
 
 std::string Shell::generatePrompt() const {
     std::string path = context.getFileSystem().getCurrentPath();
-    std::string home = "/home/ali";
 
-    if (path == home) {
+    if (path == "/home/ali") {
         path = "~";
     }
-    else if (path.find(home + "/") == 0) {
-        path = "~" + path.substr(home.size());
+    else if (path.find("/home/ali/") == 0) {
+        path = "~" + path.substr(9);
     }
 
-    return userName +"@linux-sim:" + path + "$ ";
+    return std::string(Colors::BOLD)
+       + Colors::CYAN
+       + userName
+       + "@linux-sim"
+       + Colors::RESET
+       + Colors::GRAY
+       + ":"
+       + Colors::RESET
+       + Colors::BOLD
+       + Colors::MAGENTA
+       + path
+       + Colors::RESET
+       + Colors::WHITE
+       + "$ "
+       + Colors::RESET;
 }
 
 void Shell::registerCommand(const std::string& name, Command* cmd) {
@@ -68,6 +84,12 @@ void Shell::tildeExpansion(std::vector<std::string>& args) const {
 }
 
 void Shell::run() {
+
+    ClearCommand clear;
+    clear.execute({}, context);
+
+    printBanner();
+
     std::string line;
 
     auto& input = context.getInput();
@@ -96,15 +118,17 @@ void Shell::run() {
             for (std::size_t i = 1; i < tokens.size(); i++) {
                 args.push_back(tokens[i]);
             }
-            
+
             tildeExpansion(args);
             wildcard::expand(args, context.getFileSystem());
 
             auto it = commands.find(commandName);
 
             if (it == commands.end()) {
-                output << "bash: " << commandName
-                       << ": command not found\n";
+                output << Colors::RED
+                       << "bash: " << commandName
+                       << ": command not found"
+                       << Colors::RESET << '\n';
                 continue;
             }
 
@@ -113,7 +137,35 @@ void Shell::run() {
             command->execute(args, context);
         }
         catch (const std::exception& e) {
-            output << e.what() << '\n';
+            output << Colors::RED
+                   << e.what()
+                   << Colors::RESET << '\n';
         }
     }
 }
+
+void Shell::printBanner() const {
+    auto& output = context.getOutput();
+
+    output << "\n"
+           << "\033[38;2;34;211;238m"
+           << "███╗   ███╗██╗██████╗ ██╗  ██╗ █████╗ \n"
+           << "\033[38;2;56;189;248m"
+           << "████╗ ████║██║██╔══██╗██║ ██╔╝██╔══██╗\n"
+           << "\033[38;2;96;165;250m"
+           << "██╔████╔██║██║██████╔╝█████╔╝ ███████║\n"
+           << "\033[38;2;129;140;248m"
+           << "██║╚██╔╝██║██║██╔══██╗██╔═██╗ ██╔══██║\n"
+           << "\033[38;2;167;139;250m"
+           << "██║ ╚═╝ ██║██║██║  ██║██║  ██╗██║  ██║\n"
+           << "\033[38;2;192;132;252m"
+           << "╚═╝     ╚═╝╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝\n"
+           << "\033[0m"
+           << "\n"
+           << "\033[38;2;148;163;184m"
+           << "Welcome to Mirka Linux Simulator\n"
+           << "\033[0m"
+           << "\n"
+           << std::flush;
+}
+```

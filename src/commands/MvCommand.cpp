@@ -1,4 +1,5 @@
 #include "commands/MvCommand.hpp"
+#include "core/Colors.hpp"
 
 enum class OverwriteMode {
     Force,
@@ -263,7 +264,10 @@ void MvCommand::execute(const std::vector<std::string>& args, Context& context) 
             }
 
             if (overwriteMode == OverwriteMode::Interactive) {
-                context.getOutput() << "mv: overwrite '" << finalPath << "'? " << std::flush;
+                context.getOutput() << Colors::YELLOW
+                    << "mv: overwrite '" << finalPath << "'? [Y/N] "
+                    << Colors::RESET
+                    << std::flush;
 
                 std::string answer;
 
@@ -306,7 +310,11 @@ void MvCommand::execute(const std::vector<std::string>& args, Context& context) 
         }
 
         if (verbose) {
-            context.getOutput() << "renamed '" << source << "' -> '" << finalPath << "'\n";
+            context.getOutput() << Colors::GREEN
+                                << "renamed '" << source
+                                << "' -> '" << finalPath << "'"
+                                << Colors::RESET
+                                << '\n';
         }
     }
 }

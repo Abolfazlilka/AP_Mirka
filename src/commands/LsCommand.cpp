@@ -5,6 +5,7 @@
 #include <stdexcept>
 #include <iomanip>
 #include <ostream>
+#include "core/Colors.hpp"
 
 #include "core/context.hpp"
 
@@ -74,10 +75,17 @@ void LsCommand::execute(const std::vector<std::string> &args, Context &context) 
 
     auto printEntry = [&](char type, std::size_t size, const std::string& name) {
         if (long_format) {
-            out << type << ' ' << std::setw(6) << size << ' ' << name << '\n';
-        } else {
-            out << name << '\n';
+            out << type << ' ' << std::setw(6) << size << ' ';
         }
+        if (type == 'd') {
+            out << Colors::BOLD
+                << Colors::BLUE
+                << name
+                << Colors::RESET;
+        } else {
+            out << name;
+        }
+        out << '\n';
     };
 
     bool printed_anything = false;
@@ -92,7 +100,9 @@ void LsCommand::execute(const std::vector<std::string> &args, Context &context) 
                 if (printed_anything) {
                     out << "\n";
                 }
-                out << path + ":" << '\n';
+
+                out << Colors::BOLD<< Colors::MAGENTA<< path << ":"<< Colors::RESET<< '\n';
+
                 printed_anything = true;
             }
             if (show_all) {

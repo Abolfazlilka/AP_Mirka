@@ -1,5 +1,5 @@
-
 #include "commands/NanoCommand.hpp"
+#include "core/Colors.hpp"
 
 void NanoCommand::execute(const std::vector<std::string>& args,Context& context) {
     if (args.empty()) {
@@ -165,7 +165,11 @@ void NanoCommand::execute(const std::vector<std::string>& args,Context& context)
         parentDirectory->addChild(fileName, file);
     }
 
-    context.getOutput() << "[nano] saved '" << fileName << "' (" << file->getSize() << " bytes)" << '\n';
+    context.getOutput() << Colors::GREEN
+                    << "[nano] saved '" << fileName
+                    << "' (" << file->getSize() << " bytes)"
+                    << Colors::RESET
+                    << '\n';
 }
 
 
