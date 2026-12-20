@@ -30,6 +30,8 @@ add_executable(linux_simulator
         src/commands/FileCommand.cpp
         include/commands/MvCommand.hpp
         src/commands/MvCommand.cpp
+        include/commands/ClearCommand.hpp
+        src/commands/ClearCommand.cpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)
