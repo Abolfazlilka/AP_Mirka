@@ -60,3 +60,8 @@ void FileCommand::execute(const std::vector<std::string> &args, Context &context
         }
     }
 }
+
+
+std::string FileCommand::getDescription() const {
+    return "Determine file types.";
+}

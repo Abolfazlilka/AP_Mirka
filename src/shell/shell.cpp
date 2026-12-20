@@ -1,3 +1,4 @@
+```cpp
 #include "shell/shell.hpp"
 #include "core/Colors.hpp"
 
@@ -7,6 +8,7 @@
 #include "commands/LsCommand.hpp"
 #include "commands/MvCommand.hpp"
 #include "commands/NanoCommand.hpp"
+#include "commands/HelpCommand.hpp"
 #include "commands/ClearCommand.hpp"
 
 Shell::Shell(Context& ctx)
@@ -19,8 +21,8 @@ Shell::Shell(Context& ctx)
     registerCommand("file", new FileCommand());
     registerCommand("mv", new MvCommand());
     registerCommand("nano", new NanoCommand());
+    registerCommand("help", new HelpCommand(commands));
     registerCommand("clear", new ClearCommand());
-
 }
 
 Shell::~Shell() {
@@ -116,7 +118,7 @@ void Shell::run() {
             for (std::size_t i = 1; i < tokens.size(); i++) {
                 args.push_back(tokens[i]);
             }
-            
+
             tildeExpansion(args);
             wildcard::expand(args, context.getFileSystem());
 
@@ -126,7 +128,7 @@ void Shell::run() {
                 output << Colors::RED
                        << "bash: " << commandName
                        << ": command not found"
-                       << Colors::RESET<< '\n';
+                       << Colors::RESET << '\n';
                 continue;
             }
 
@@ -166,3 +168,4 @@ void Shell::printBanner() const {
            << "\n"
            << std::flush;
 }
+```
