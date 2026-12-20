@@ -95,6 +95,7 @@ add_executable(exit_test
         src/filesystem/Directory.cpp
         src/filesystem/FileSystem.cpp
         src/filesystem/PathResolver.cpp
+        tests/MvCommandTest.cpp
 )
 add_executable(nano_test
         tests/NanoCommandTest.cpp
@@ -131,4 +132,17 @@ add_executable(file_test
 
 target_include_directories(file_test PRIVATE include)
 
+add_executable(mv_test
+        tests/MvCommandTest.cpp
+        src/commands/MvCommand.cpp
+        src/core/context.cpp
+        src/commands/command.cpp
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
+        tests/MvCommandTest.cpp
+)
 
+target_include_directories(mv_test PRIVATE include)
