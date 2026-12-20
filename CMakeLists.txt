@@ -30,6 +30,8 @@ add_executable(linux_simulator
         src/commands/CdCommand.cpp
         include/commands/ExitCommand.hpp
         src/commands/ExitCommand.cpp
+        include/commands/NanoCommand.hpp
+        src/commands/NanoCommand.cpp
 )
 
 add_executable(path_resolver_test
@@ -67,6 +69,22 @@ add_executable(exit_test
         src/filesystem/FileSystem.cpp
         src/filesystem/PathResolver.cpp
 )
+add_executable(nano_test
+        tests/NanoCommandTest.cpp
+
+        src/commands/NanoCommand.cpp
+        src/commands/command.cpp
+        src/core/context.cpp
+
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
+        tests/NanoCommandTest.cpp
+)
+
+target_include_directories(nano_test PRIVATE include)
 
 target_include_directories(exit_test PRIVATE include)
 
