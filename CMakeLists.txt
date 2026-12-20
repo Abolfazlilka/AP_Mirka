@@ -30,6 +30,7 @@ add_executable(linux_simulator
         src/commands/FileCommand.cpp
         include/commands/MvCommand.hpp
         src/commands/MvCommand.cpp
+        src/commands/HelpCommand.cpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)
@@ -146,3 +147,18 @@ add_executable(mv_test
 )
 
 target_include_directories(mv_test PRIVATE include)
+
+add_executable(help_test
+        tests/HelpCommandTest.cpp
+        src/commands/command.cpp
+        src/commands/HelpCommand.cpp
+        src/commands/PwdCommand.cpp
+        src/core/context.cpp
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
+)
+
+target_include_directories(help_test PRIVATE include)
