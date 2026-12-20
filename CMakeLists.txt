@@ -28,6 +28,8 @@ add_executable(linux_simulator
         src/commands/NanoCommand.cpp
         src/core/context.cpp
         src/commands/FileCommand.cpp
+        include/commands/MvCommand.hpp
+        src/commands/MvCommand.cpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)
