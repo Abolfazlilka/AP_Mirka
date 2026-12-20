@@ -171,3 +171,8 @@ void NanoCommand::execute(const std::vector<std::string>& args,Context& context)
                     << Colors::RESET
                     << '\n';
 }
+
+
+std::string NanoCommand::getDescription() const {
+    return "Create or append text to a file.";
+}

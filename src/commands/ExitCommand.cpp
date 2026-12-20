@@ -7,3 +7,7 @@ void ExitCommand::execute(const std::vector<std::string>& args, Context& context
 
     context.stop();
 }
+
+std::string ExitCommand::getDescription() const {
+    return "Exit the shell.";
+}

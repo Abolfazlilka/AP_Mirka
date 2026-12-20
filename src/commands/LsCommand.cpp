@@ -128,7 +128,9 @@ void LsCommand::execute(const std::vector<std::string> &args, Context &context) 
         }
 }
 
-
+std::string LsCommand::getDescription() const {
+    return "List files and directory contents.";
+}
 
 
 
