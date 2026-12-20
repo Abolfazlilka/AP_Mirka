@@ -6,6 +6,7 @@
 #include "commands/LsCommand.hpp"
 #include "commands/MvCommand.hpp"
 #include "commands/NanoCommand.hpp"
+#include "commands/HelpCommand.hpp"
 
 Shell::Shell(Context& ctx)
     : context(ctx) {
@@ -17,6 +18,7 @@ Shell::Shell(Context& ctx)
     registerCommand("file", new FileCommand());
     registerCommand("mv", new MvCommand());
     registerCommand("nano", new NanoCommand());
+    registerCommand("help", new HelpCommand(commands));
 
 }
 
