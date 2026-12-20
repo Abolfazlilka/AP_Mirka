@@ -32,6 +32,7 @@ add_executable(linux_simulator
         src/commands/MvCommand.cpp
         include/commands/ClearCommand.hpp
         src/commands/ClearCommand.cpp
+        include/core/Colors.hpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)

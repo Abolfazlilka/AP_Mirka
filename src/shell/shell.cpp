@@ -1,4 +1,5 @@
 #include "shell/shell.hpp"
+#include "core/Colors.hpp"
 
 #include "commands/PwdCommand.hpp"
 #include "commands/CdCommand.hpp"
@@ -30,16 +31,29 @@ Shell::~Shell() {
 
 std::string Shell::generatePrompt() const {
     std::string path = context.getFileSystem().getCurrentPath();
-    std::string home = "/home/ali";
 
-    if (path == home) {
+    if (path == "/home/ali") {
         path = "~";
     }
-    else if (path.find(home + "/") == 0) {
-        path = "~" + path.substr(home.size());
+    else if (path.find("/home/ali/") == 0) {
+        path = "~" + path.substr(9);
     }
 
-    return userName +"@linux-sim:" + path + "$ ";
+    return std::string(Colors::BOLD)
+       + Colors::CYAN
+       + userName
+       + "@linux-sim"
+       + Colors::RESET
+       + Colors::GRAY
+       + ":"
+       + Colors::RESET
+       + Colors::BOLD
+       + Colors::MAGENTA
+       + path
+       + Colors::RESET
+       + Colors::WHITE
+       + "$ "
+       + Colors::RESET;
 }
 
 void Shell::registerCommand(const std::string& name, Command* cmd) {
@@ -109,8 +123,10 @@ void Shell::run() {
             auto it = commands.find(commandName);
 
             if (it == commands.end()) {
-                output << "bash: " << commandName
-                       << ": command not found\n";
+                output << Colors::RED
+                       << "bash: " << commandName
+                       << ": command not found"
+                       << Colors::RESET<< '\n';
                 continue;
             }
 
@@ -119,7 +135,9 @@ void Shell::run() {
             command->execute(args, context);
         }
         catch (const std::exception& e) {
-            output << e.what() << '\n';
+            output << Colors::RED
+                   << e.what()
+                   << Colors::RESET << '\n';
         }
     }
 }
