@@ -68,6 +68,9 @@ void Shell::tildeExpansion(std::vector<std::string>& args) const {
 }
 
 void Shell::run() {
+
+    printBanner();
+
     std::string line;
 
     auto& input = context.getInput();
@@ -116,4 +119,29 @@ void Shell::run() {
             output << e.what() << '\n';
         }
     }
+}
+
+void Shell::printBanner() const {
+    auto& output = context.getOutput();
+
+    output << "\n"
+           << "\033[38;2;34;211;238m"
+           << "███╗   ███╗██╗██████╗ ██╗  ██╗ █████╗ \n"
+           << "\033[38;2;56;189;248m"
+           << "████╗ ████║██║██╔══██╗██║ ██╔╝██╔══██╗\n"
+           << "\033[38;2;96;165;250m"
+           << "██╔████╔██║██║██████╔╝█████╔╝ ███████║\n"
+           << "\033[38;2;129;140;248m"
+           << "██║╚██╔╝██║██║██╔══██╗██╔═██╗ ██╔══██║\n"
+           << "\033[38;2;167;139;250m"
+           << "██║ ╚═╝ ██║██║██║  ██║██║  ██╗██║  ██║\n"
+           << "\033[38;2;192;132;252m"
+           << "╚═╝     ╚═╝╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝\n"
+           << "\033[0m"
+           << "\n"
+           << "\033[38;2;148;163;184m"
+           << "Welcome to Mirka Linux Simulator\n"
+           << "\033[0m"
+           << "\n"
+           << std::flush;
 }
