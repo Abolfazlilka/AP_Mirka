@@ -4,17 +4,19 @@
 #include "commands/CdCommand.hpp"
 #include "commands/FileCommand.hpp"
 #include "commands/LsCommand.hpp"
+#include "commands/MvCommand.hpp"
+#include "commands/NanoCommand.hpp"
 
 Shell::Shell(Context& ctx)
     : context(ctx) {
-    // registerCommand("mv", new MvCommand());
-    // registerCommand("ls", new LsCommand());
-    // registerCommand("rm", new RmCommand());
+
     registerCommand("pwd", new PwdCommand());
     registerCommand("cd", new CdCommand());
     registerCommand("ls", new LsCommand());
     registerCommand("exit", new ExitCommand());
     registerCommand("file", new FileCommand());
+    registerCommand("mv", new MvCommand());
+    registerCommand("nano", new NanoCommand());
 
 }
 
