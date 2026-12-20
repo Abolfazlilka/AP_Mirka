@@ -30,6 +30,8 @@ add_executable(linux_simulator
         src/commands/FileCommand.cpp
         include/commands/MvCommand.hpp
         src/commands/MvCommand.cpp
+        include/commands/ClearCommand.hpp
+        src/commands/ClearCommand.cpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)
@@ -146,3 +148,18 @@ add_executable(mv_test
 )
 
 target_include_directories(mv_test PRIVATE include)
+
+add_executable(clear_test
+        tests/ClearCommandTest.cpp
+        src/commands/ClearCommand.cpp
+        src/core/context.cpp
+        src/commands/command.cpp
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
+        tests/ClearCommandTest.cpp
+)
+
+target_include_directories(clear_test PRIVATE include)
