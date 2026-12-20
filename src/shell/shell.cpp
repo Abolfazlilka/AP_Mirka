@@ -69,6 +69,9 @@ void Shell::tildeExpansion(std::vector<std::string>& args) const {
 
 void Shell::run() {
 
+    ClearCommand clear;
+    clear.execute({}, context);
+
     printBanner();
 
     std::string line;
