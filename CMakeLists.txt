@@ -55,6 +55,7 @@ set(COMMAND_SOURCES
         src/commands/HelpCommand.cpp
         src/commands/ClearCommand.cpp
         src/commands/TreeCommand.cpp
+        src/commands/HistoryCommand.cpp
 )
 
 # ==================================================
@@ -177,4 +178,37 @@ if(BUILD_TESTING)
             TreeCommandTest
     )
 
+
+add_executable(history_test
+        tests/HistoryCommandTest.cpp
+
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
+
+        src/shell/tokenizer.cpp
+        src/shell/shell.cpp
+        src/shell/Wildcard.cpp
+
+        src/commands/command.cpp
+        src/commands/PwdCommand.cpp
+        src/commands/CdCommand.cpp
+        src/commands/LsCommand.cpp
+        src/commands/ExitCommand.cpp
+        src/commands/NanoCommand.cpp
+        src/commands/FileCommand.cpp
+        src/commands/MvCommand.cpp
+        src/commands/HelpCommand.cpp
+        src/commands/ClearCommand.cpp
+        src/commands/TreeCommand.cpp
+        src/commands/HistoryCommand.cpp
+
+        src/core/context.cpp
+)
+
+target_include_directories(history_test PRIVATE include)
+
 endif()
+

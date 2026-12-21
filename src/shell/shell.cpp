@@ -11,6 +11,7 @@
 #include "commands/HelpCommand.hpp"
 #include "commands/ClearCommand.hpp"
 #include "commands/TreeCommand.hpp"
+#include "commands/HistoryCommand.hpp"
 
 Shell::Shell(Context& ctx)
     : context(ctx) {
@@ -25,6 +26,7 @@ Shell::Shell(Context& ctx)
     registerCommand("help", new HelpCommand(commands));
     registerCommand("clear", new ClearCommand());
     registerCommand("tree", new TreeCommand());
+    registerCommand("history", new HistoryCommand());
 }
 
 Shell::~Shell() {
@@ -99,6 +101,10 @@ void Shell::run() {
         if (!std::getline(input, line)) {
             context.stop();
             break;
+        }
+
+        if (line.find_first_not_of(" \t\r\n") != std::string::npos) {
+            context.addHistory(line);
         }
 
         try {
