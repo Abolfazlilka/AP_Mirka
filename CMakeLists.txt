@@ -31,6 +31,7 @@ add_executable(linux_simulator
         src/commands/ClearCommand.cpp
 
         src/core/context.cpp
+        src/commands/TreeCommand.cpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)
@@ -194,3 +195,22 @@ add_executable(clear_test
 )
 
 target_include_directories(clear_test PRIVATE include)
+
+add_executable(tree_test
+        tests/TreeCommandTest.cpp
+
+        src/commands/TreeCommand.cpp
+        src/commands/command.cpp
+
+        src/core/context.cpp
+
+        src/filesystem/Node.cpp
+        src/filesystem/File.cpp
+        src/filesystem/Directory.cpp
+        src/filesystem/FileSystem.cpp
+        src/filesystem/PathResolver.cpp
+)
+
+target_include_directories(tree_test PRIVATE include)
+
+

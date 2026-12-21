@@ -1,4 +1,3 @@
-```cpp
 #include "shell/shell.hpp"
 #include "core/Colors.hpp"
 
@@ -10,6 +9,7 @@
 #include "commands/NanoCommand.hpp"
 #include "commands/HelpCommand.hpp"
 #include "commands/ClearCommand.hpp"
+#include "commands/TreeCommand.hpp"
 
 Shell::Shell(Context& ctx)
     : context(ctx) {
@@ -22,7 +22,8 @@ Shell::Shell(Context& ctx)
     registerCommand("mv", new MvCommand());
     registerCommand("nano", new NanoCommand());
     registerCommand("help", new HelpCommand(commands));
-    registerCommand("clear", new ClearCommand());
+    //registerCommand("clear", new ClearCommand());
+    registerCommand("tree", new TreeCommand());
 }
 
 Shell::~Shell() {
@@ -85,8 +86,8 @@ void Shell::tildeExpansion(std::vector<std::string>& args) const {
 
 void Shell::run() {
 
-    ClearCommand clear;
-    clear.execute({}, context);
+    //ClearCommand clear;
+    //clear.execute({}, context);
 
     printBanner();
 
@@ -168,4 +169,3 @@ void Shell::printBanner() const {
            << "\n"
            << std::flush;
 }
-```
