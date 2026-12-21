@@ -32,6 +32,7 @@ add_executable(linux_simulator
 
         src/core/context.cpp
         src/commands/TreeCommand.cpp
+        src/commands/HistoryCommand.cpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)
