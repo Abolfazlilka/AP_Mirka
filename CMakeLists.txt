@@ -1,4 +1,3 @@
-```cmake
 cmake_minimum_required(VERSION 3.16)
 
 project(LinuxSimulator LANGUAGES CXX)
@@ -195,4 +194,3 @@ add_executable(clear_test
 )
 
 target_include_directories(clear_test PRIVATE include)
-```
