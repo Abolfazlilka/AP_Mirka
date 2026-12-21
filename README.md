@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/mirka-logo.png" alt="Mirka — penguin mascot and wordmark" width="230" />
+  <img src="assets/mirka-logo.png" alt="Mirka — penguin mascot and wordmark" width="500" />
 
   <h1>Mirka</h1>
   <p><strong>A Linux-inspired shell and virtual filesystem simulator, built in modern C++.</strong></p>
@@ -27,6 +27,7 @@ Rather than executing native Linux commands against the host filesystem, Mirka i
 
 - **Virtual filesystem:** hierarchical files and directories with a predefined initial environment.
 - **Interactive shell:** command dispatch, tokenization, dynamic working-directory prompt and centralized exception handling.
+- **Command history:** view previously entered shell commands using `history`.
 - **Path resolution:** absolute and relative paths, `.` and `..`, and home-directory expansion with `~`.
 - **Wildcard expansion:** support for `*`, `?` and bracket character sets, within the implemented matcher’s limits.
 - **File operations:** inspect, navigate, list, edit, rename and move virtual filesystem entries.
@@ -76,7 +77,7 @@ Use Windows Terminal or another ANSI True Color-capable terminal if the IDE outp
 
 ## A first session
 
-The following example illustrates a session in the virtual home directory. Colors are omitted here for readability.
+The following example illustrates a session in the virtual home directory. Colors are disabled by default.
 
 ```text
 Mirka@linux-sim:~$ pwd
@@ -104,6 +105,7 @@ Mirka@linux-sim:~/Documents$ exit
 | `clear` | `clear` | Clear the terminal display. |
 | `help` | `help` | Show available commands. |
 | `tree` | `tree` | Display the directory hierarchy. |
+| `history` | `history` | Display command history. |
 | `exit` | `exit` | End the interactive session. |
 
 ### Listing and navigation
@@ -136,6 +138,16 @@ mv -n a.txt b.txt
 ```
 
 An interactive confirmation is only expected when an existing destination would be overwritten. These examples assume the relevant source files exist.
+
+### Command history
+
+Use `history` to inspect previously entered shell commands.
+
+```sh
+pwd
+ls
+history
+```
 
 ### Wildcards
 
@@ -171,7 +183,12 @@ The logo above is the project mascot; the terminal startup banner currently disp
 
 ### Startup options
 
-Colors and the banner are enabled by default. Pass `--color` to disable colors (the current project convention), or `--no-banner` to suppress the banner at startup and after `clear`. These are executable arguments, not shell commands.
+The banner is enabled by default, while terminal colors are disabled by default. Pass `--color` to enable colors, or `--no-banner` to suppress the banner at startup and after `clear`. These are executable arguments, not shell commands.
+
+| Option | Behavior |
+| --- | --- |
+| `--color` | Enable colored terminal output. |
+| `--no-banner` | Disable the startup and clear-screen banner. |
 
 ```sh
 ./build/linux_simulator --no-banner --color
@@ -217,7 +234,7 @@ The flowchart above is a conceptual view of command execution.
 
 ![Automatically generated Mirka class diagram](docs/class-diagram.svg)
 
-The class diagram is regenerated from C++ source by Doxygen and Graphviz whenever source changes reach `main`. It shows project classes, their declared members, inheritance and direct member-type associations. The first successful workflow run creates the SVG; it is not maintained by hand. See [the workflow](.github/workflows/readme.yml) for details.
+The class diagram is regenerated from C++ source by Doxygen and Graphviz whenever source changes reach `main`. It shows project classes, their declared members, inheritance and direct member-type associations, including newly added command classes such as `HistoryCommand`. The first successful workflow run creates the SVG; it is not maintained by hand. See [the workflow](.github/workflows/readme.yml) for details.
 
 ### Repository layout
 
@@ -226,7 +243,13 @@ AP_Mirka/
 ├── CMakeLists.txt
 ├── README.md
 ├── assets/
-│   └── mirka-logo.png
+│   ├── mirka-logo.png
+│   └── terminal-demo.webp
+├── docs/
+│   ├── Doxyfile
+│   ├── generate_uml.py
+│   ├── update_readme.py
+│   └── class-diagram.svg
 ├── include/
 │   ├── commands/
 │   ├── core/
@@ -258,23 +281,23 @@ Use `-DBUILD_TESTING=OFF` at configuration time to build without tests.
 
 <!-- MIRKA:BEGIN -->
 - Command implementations: **11**
-- Registered CTest targets: **10**
-- Targets: `path_resolver_test`, `wildcard_test`, `ls_test`, `exit_test`, `nano_test`, `file_test`, `mv_test`, `help_test`, `clear_test`, `tree_test`
+- Registered CTest targets: **11**
+- Targets: `path_resolver_test`, `wildcard_test`, `ls_test`, `exit_test`, `nano_test`, `file_test`, `mv_test`, `help_test`, `clear_test`, `tree_test`, `history_test`
 <!-- MIRKA:END -->
 
 The inventory is refreshed from source files and CMake on `main`. Counts refer to test executables, not individual assertions.
 
 ### Continuous integration
 
-[Mirka CI](https://github.com/Abolfazlilka/AP_Mirka/actions/workflows/ci.yml) configures, builds and runs CTest on Ubuntu for pushes, pull requests to main and manual runs. Telegram reports use the existing bot configuration when secrets are available. The badge reflects GitHub's actual run status, not a manually asserted pass rate.
+[Mirka CI](https://github.com/Abolfazlilka/AP_Mirka/actions/workflows/ci.yml) configures, builds and runs CTest on Ubuntu only after a pull request is merged into `main`, testing the resulting merge commit. Pull requests closed without merging, direct pushes and manual runs do not execute the test job. Telegram reports use the existing bot configuration when secrets are available. The badge reflects GitHub's actual run status, not a manually asserted pass rate.
 
 ## Development status
 
-The current development configuration includes all ten command implementations, configurable colors and banner, and ten CTest targets. Clear regression tests were reported passing; full-suite and cross-platform verification remain pending. The documentation workflow regenerates the class diagram and inventory on main.
+The current development configuration includes eleven commands, including `history`, opt-in terminal colors, a configurable banner, and eleven registered CTest targets. The latest reported CI run before History integration passed eight of ten test suites; `FileCommandTest` and `MvCommandTest` had failures. The updated eleven-suite configuration and cross-platform behavior remain to be verified. The documentation workflow validates generated files on pull requests and commits the class diagram and inventory on `main`.
 
 ## Contributing
 
-The project follows a feature-branch and pull-request workflow. Branches use the format `<member>/feature/<feature-name>`.
+The project follows a feature-branch and pull-request workflow. Branches use the format `<member>/feature/<feature-name>` for features and `<member>/fix/<fix-name>` for fixes.
 
 ```sh
 git switch main
@@ -298,7 +321,7 @@ Keep changes focused, build before submitting, avoid committing build artifacts 
 | Contributor | Primary responsibility |
 | --- | --- |
 | [Abolfazl](https://github.com/Abolfazlilka) | Shell, command infrastructure, tokenizer, wildcard expansion, `mv`, `nano`, `exit`, terminal experience |
-| [Iliya](https://github.com/iliyasis) | Filesystem, path resolution, `pwd`, `cd`, `ls`, `file`, core tests |
+| [Iliya](https://github.com/iliyasis) | Filesystem, path resolution, `pwd`, `cd`, `ls`, `file`, `history`, core tests |
 
 Architecture decisions, integration, documentation and final review are shared responsibilities.
 

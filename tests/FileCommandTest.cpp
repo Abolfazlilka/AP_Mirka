@@ -12,9 +12,7 @@
 #include <vector>
 #include <functional>
 
-// ----------------------------------------
 // Test utilities
-// ----------------------------------------
 
 void check(bool condition, const std::string& message) {
     if (!condition) {
@@ -60,19 +58,19 @@ std::string runFile(
     std::ostringstream output;
     Context context(fs, input, output);
 
+    context.setColorEnabled(false);
+    context.setBannerEnabled(false);
+
     fileCommand.execute(args, context);
 
     return output.str();
 }
 
-// ----------------------------------------
 // Main
-// ----------------------------------------
 
 int main() {
     FileSystem fs;
     FileCommand fileCommand;
-
     std::istringstream input;
 
     int passed = 0;
@@ -84,10 +82,7 @@ int main() {
 
     fs.setCurrentDirectory(ali);
 
-    // ----------------------------------------
     // 1. Directory type
-    // ----------------------------------------
-
     runTest("FILE: directory type", [&]() {
         check(
             runFile(fileCommand, fs, input, {"Documents"}) ==
@@ -96,10 +91,7 @@ int main() {
         );
     }, passed, failed);
 
-    // ----------------------------------------
     // 2. C++ source file
-    // ----------------------------------------
-
     runTest("FILE: C++ source file", [&]() {
         check(
             runFile(fileCommand, fs, input, {"Documents/main.cpp"}) ==
@@ -108,11 +100,14 @@ int main() {
         );
     }, passed, failed);
 
-    // ----------------------------------------
     // 3. Header file
-    // ----------------------------------------
-
     runTest("FILE: header file", [&]() {
+        auto documents = getDirectory(ali, "Documents");
+
+        auto header = std::make_shared<File>();
+        header->setContent("#pragma once\n");
+        documents->addChild("main.h", header);
+
         check(
             runFile(fileCommand, fs, input, {"Documents/main.h"}) ==
             "Documents/main.h: C++ source, ASCII text\n",
@@ -120,10 +115,7 @@ int main() {
         );
     }, passed, failed);
 
-    // ----------------------------------------
     // 4. Regular text file
-    // ----------------------------------------
-
     runTest("FILE: regular text file", [&]() {
         check(
             runFile(fileCommand, fs, input, {"Documents/students.csv"}) ==
@@ -132,10 +124,7 @@ int main() {
         );
     }, passed, failed);
 
-    // ----------------------------------------
     // 5. Empty file
-    // ----------------------------------------
-
     runTest("FILE: empty file", [&]() {
         check(
             runFile(fileCommand, fs, input, {"lab/a.txt"}) ==
@@ -144,10 +133,7 @@ int main() {
         );
     }, passed, failed);
 
-    // ----------------------------------------
     // 6. Empty C++ source file
-    // ----------------------------------------
-
     runTest("FILE: empty C++ file", [&]() {
         check(
             runFile(fileCommand, fs, input, {"lab/main.cpp"}) ==
@@ -156,10 +142,7 @@ int main() {
         );
     }, passed, failed);
 
-    // ----------------------------------------
     // 7. Hidden file
-    // ----------------------------------------
-
     runTest("FILE: hidden file", [&]() {
         check(
             runFile(fileCommand, fs, input, {".bashrc"}) ==
@@ -168,23 +151,15 @@ int main() {
         );
     }, passed, failed);
 
-    // ----------------------------------------
     // 8. Multiple paths
-    // ----------------------------------------
-
     runTest("FILE: multiple paths", [&]() {
         check(
-            runFile(
-                fileCommand,
-                fs,
-                input,
-                {
-                    "Documents",
-                    "Documents/main.cpp",
-                    "Documents/students.csv",
-                    "lab/a.txt"
-                }
-            ) ==
+            runFile(fileCommand, fs, input, {
+                "Documents",
+                "Documents/main.cpp",
+                "Documents/students.csv",
+                "lab/a.txt"
+            }) ==
             "Documents: directory\n"
             "Documents/main.cpp: C++ source, ASCII text\n"
             "Documents/students.csv: ASCII text\n"
@@ -193,13 +168,13 @@ int main() {
         );
     }, passed, failed);
 
-    // ----------------------------------------
     // 9. Nonexistent path
-    // ----------------------------------------
-
     runTest("FILE: nonexistent path", [&]() {
         std::ostringstream output;
         Context context(fs, input, output);
+
+        context.setColorEnabled(false);
+        context.setBannerEnabled(false);
 
         try {
             fileCommand.execute({"notfound.txt"}, context);
@@ -211,30 +186,23 @@ int main() {
                 "Incorrect error message"
             );
 
-            check(
-                output.str().empty(),
-                "Output should be empty after an error"
-            );
-
+            check(output.str().empty(), "Output should be empty after an error");
             return;
         }
 
         throw std::runtime_error("Expected runtime_error was not thrown");
     }, passed, failed);
 
-    // ----------------------------------------
-    // 10. File used as an intermediate directory
-    // ----------------------------------------
-
+    // 10. File used as a directory
     runTest("FILE: file is not a directory", [&]() {
         std::ostringstream output;
         Context context(fs, input, output);
 
+        context.setColorEnabled(false);
+        context.setBannerEnabled(false);
+
         try {
-            fileCommand.execute(
-                {"Documents/notes.txt/anything"},
-                context
-            );
+            fileCommand.execute({"Documents/notes.txt/anything"}, context);
         }
         catch (const std::runtime_error& e) {
             check(
@@ -243,30 +211,27 @@ int main() {
                 "Incorrect not-a-directory error message"
             );
 
-            check(
-                output.str().empty(),
-                "Output should be empty after an error"
-            );
-
+            check(output.str().empty(), "Output should be empty after an error");
             return;
         }
 
         throw std::runtime_error("Expected runtime_error was not thrown");
     }, passed, failed);
 
-    // ----------------------------------------
-    // 11. Multiple paths with one invalid path
-    // ----------------------------------------
-
+    // 11. Invalid path among multiple paths
     runTest("FILE: invalid path among multiple paths", [&]() {
         std::ostringstream output;
         Context context(fs, input, output);
 
+        context.setColorEnabled(false);
+        context.setBannerEnabled(false);
+
         try {
-            fileCommand.execute(
-                {"Documents/main.cpp", "notfound.txt", "Documents"},
-                context
-            );
+            fileCommand.execute({
+                "Documents/main.cpp",
+                "notfound.txt",
+                "Documents"
+            }, context);
         }
         catch (const std::runtime_error& e) {
             check(
@@ -275,24 +240,20 @@ int main() {
                 "Incorrect error message"
             );
 
-            check(
-                output.str().empty(),
-                "Partial output should not be printed"
-            );
-
+            check(output.str().empty(), "Partial output should not be printed");
             return;
         }
 
         throw std::runtime_error("Expected runtime_error was not thrown");
     }, passed, failed);
 
-    // ----------------------------------------
     // 12. Missing operand
-    // ----------------------------------------
-
     runTest("FILE: missing operand", [&]() {
         std::ostringstream output;
         Context context(fs, input, output);
+
+        context.setColorEnabled(false);
+        context.setBannerEnabled(false);
 
         try {
             fileCommand.execute({}, context);
@@ -303,21 +264,14 @@ int main() {
                 "Incorrect missing operand error"
             );
 
-            check(
-                output.str().empty(),
-                "Output should be empty after an error"
-            );
-
+            check(output.str().empty(), "Output should be empty after an error");
             return;
         }
 
         throw std::runtime_error("Expected runtime_error was not thrown");
     }, passed, failed);
 
-    // ----------------------------------------
     // 13. Output ends with newline
-    // ----------------------------------------
-
     runTest("FILE: output ends with newline", [&]() {
         const std::string result =
             runFile(fileCommand, fs, input, {"Documents"});
@@ -326,10 +280,7 @@ int main() {
         check(result.back() == '\n', "Output does not end with newline");
     }, passed, failed);
 
-    // ----------------------------------------
     // Summary
-    // ----------------------------------------
-
     std::cout << "\n========== FILE COMMAND TESTS ==========\n";
     std::cout << "Passed: " << passed << '\n';
     std::cout << "Failed: " << failed << '\n';
