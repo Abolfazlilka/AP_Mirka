@@ -43,21 +43,21 @@ std::string Shell::generatePrompt() const {
         path = "~" + path.substr(9);
     }
 
-    return std::string(Colors::BOLD)
-       + Colors::CYAN
+    return std::string(context.color(Colors::BOLD))
+       + context.color(Colors::CYAN)
        + userName
        + "@linux-sim"
-       + Colors::RESET
-       + Colors::GRAY
+       + context.color(Colors::RESET)
+       + context.color(Colors::GRAY)
        + ":"
-       + Colors::RESET
-       + Colors::BOLD
-       + Colors::MAGENTA
+       + context.color(Colors::RESET)
+       + context.color(Colors::BOLD)
+       + context.color(Colors::MAGENTA)
        + path
-       + Colors::RESET
-       + Colors::WHITE
+       + context.color(Colors::RESET)
+       + context.color(Colors::WHITE)
        + "$ "
-       + Colors::RESET;
+       + context.color(Colors::RESET);
 }
 
 void Shell::registerCommand(const std::string& name, Command* cmd) {
@@ -122,10 +122,10 @@ void Shell::run() {
             auto it = commands.find(commandName);
 
             if (it == commands.end()) {
-                output << Colors::RED
+                output << context.color(Colors::RED)
                        << "bash: " << commandName
                        << ": command not found"
-                       << Colors::RESET << '\n';
+                       << context.color(Colors::RESET) << '\n';
                 continue;
             }
 
@@ -134,9 +134,9 @@ void Shell::run() {
             command->execute(args, context);
         }
         catch (const std::exception& e) {
-            output << Colors::RED
+            output << context.color(Colors::RED)
                    << e.what()
-                   << Colors::RESET << '\n';
+                   << context.color(Colors::RESET) << '\n';
         }
     }
 }

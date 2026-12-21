@@ -28,3 +28,12 @@ bool Context::isBannerEnabled() const {
 void Context::setBannerEnabled(bool enabled) {
     bannerEnabled = enabled;
 }
+bool Context::isColorEnabled() const {
+    return colorEnabled;
+}
+void Context::setColorEnabled(bool enabled) {
+    colorEnabled = enabled;
+}
+const char* Context::color(const char* code) const {
+    return colorEnabled ? code : "";
+}

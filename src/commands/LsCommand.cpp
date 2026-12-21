@@ -33,19 +33,19 @@ void LsCommand::execute(const std::vector<std::string> &args, Context &context) 
             options_finished = true;
         }
     }
+
     if (paths.empty()) {
         paths.push_back(".");
     }
 
-
     PathResolver resolver(context.getFileSystem());
-
 
     std::vector<std::pair<std::string, std::shared_ptr<File>>> files;
     std::vector<std::pair<std::string, std::shared_ptr<Directory>>> directories;
 
     for (auto const& path : paths) {
         std::shared_ptr<Node> node;
+
         try {
             node = resolver.resolve(path);
         }catch (const std::exception& e) {
@@ -58,9 +58,9 @@ void LsCommand::execute(const std::vector<std::string> &args, Context &context) 
             }
         }
 
-
         auto dir = std::dynamic_pointer_cast<Directory>(node);
         auto file = std::dynamic_pointer_cast<File>(node);
+
         if (dir != nullptr) {
             directories.emplace_back(path,dir);
         }else if (file != nullptr) {
@@ -68,7 +68,6 @@ void LsCommand::execute(const std::vector<std::string> &args, Context &context) 
         }else {
             throw std::runtime_error(std::string("ls: unsupported node type"));
         }
-
     }
 
     auto& out = context.getOutput();
@@ -77,61 +76,67 @@ void LsCommand::execute(const std::vector<std::string> &args, Context &context) 
         if (long_format) {
             out << type << ' ' << std::setw(6) << size << ' ';
         }
+
         if (type == 'd') {
-            out << Colors::BOLD
-                << Colors::BLUE
+            out << context.color(Colors::BOLD)
+                << context.color(Colors::BLUE)
                 << name
-                << Colors::RESET;
+                << context.color(Colors::RESET);
         } else {
             out << name;
         }
+
         out << '\n';
     };
 
     bool printed_anything = false;
+
     for (const auto& [path, file] : files) {
         printEntry('-',file->getSize(),path);
         printed_anything = true;
-
     }
 
-        for (const auto& [path, dict] : directories) {
-            if (paths.size() > 1) {
-                if (printed_anything) {
-                    out << "\n";
-                }
-
-                out << Colors::BOLD<< Colors::MAGENTA<< path << ":"<< Colors::RESET<< '\n';
-
-                printed_anything = true;
+    for (const auto& [path, dict] : directories) {
+        if (paths.size() > 1) {
+            if (printed_anything) {
+                out << "\n";
             }
-            if (show_all) {
-                printEntry('d', dict->getSize(), ".");
-                printEntry('d', 4096, "..");
-            }
-            for (const auto& child : dict->getChild()) {
-                if (!show_all && !child.empty() && child[0] == '.') {
-                    continue;
-                }
-                auto node = dict->findChild(child);
-                auto file = std::dynamic_pointer_cast<File>(node);
-                char type;
-                if (file != nullptr) {
-                    type = '-';
-                }else {
-                    type = 'd';
-                }
 
-                printEntry(type,node->getSize(),child);
+            out << context.color(Colors::BOLD)
+                << context.color(Colors::MAGENTA)
+                << path << ":"
+                << context.color(Colors::RESET)
+                << '\n';
 
-            }
+            printed_anything = true;
         }
+
+        if (show_all) {
+            printEntry('d', dict->getSize(), ".");
+            printEntry('d', 4096, "..");
+        }
+
+        for (const auto& child : dict->getChild()) {
+            if (!show_all && !child.empty() && child[0] == '.') {
+                continue;
+            }
+
+            auto node = dict->findChild(child);
+            auto file = std::dynamic_pointer_cast<File>(node);
+
+            char type;
+
+            if (file != nullptr) {
+                type = '-';
+            }else {
+                type = 'd';
+            }
+
+            printEntry(type,node->getSize(),child);
+        }
+    }
 }
 
 std::string LsCommand::getDescription() const {
     return "List files and directory contents.";
 }
-
-
-
-

@@ -11,7 +11,7 @@ void ClearCommand::execute(
     output << "\033[2J\033[3J\033[H" << std::flush;
 
     if (context.isBannerEnabled()) {
-        printBanner(output);
+        printBanner(output, context.isColorEnabled());
     }
 }
 

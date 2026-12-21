@@ -165,10 +165,10 @@ void NanoCommand::execute(const std::vector<std::string>& args,Context& context)
         parentDirectory->addChild(fileName, file);
     }
 
-    context.getOutput() << Colors::GREEN
+    context.getOutput() << context.color(Colors::GREEN)
                     << "[nano] saved '" << fileName
                     << "' (" << file->getSize() << " bytes)"
-                    << Colors::RESET
+                    << context.color(Colors::RESET)
                     << '\n';
 }
 

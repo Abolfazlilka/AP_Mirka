@@ -11,5 +11,5 @@ public:
     std::string getDescription() const override;
 
 private:
-    void printTree(const std::shared_ptr<Directory>& directory, const std::string& prefix, std::ostream& out) const;
+    void printTree(const std::shared_ptr<Directory> &directory,const std::string &prefix,std::ostream &out,Context &context) const;
 };

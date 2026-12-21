@@ -9,6 +9,7 @@ private:
     std::ostream& output;
     bool running = true;
     bool bannerEnabled = false;
+    bool colorEnabled = true;
 
 public:
     Context(
@@ -23,4 +24,7 @@ public:
     void stop();
     bool isBannerEnabled() const;
     void setBannerEnabled(bool enabled);
+    bool isColorEnabled() const;
+    void setColorEnabled(bool enabled);
+    const char* color(const char* code) const;
 };
