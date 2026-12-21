@@ -2,7 +2,7 @@
 #include <memory>
 #include <ostream>
 
-#include "command.hpp"
+#include "Command.hpp"
 #include "filesystem/Directory.hpp"
 
 class TreeCommand : public Command {

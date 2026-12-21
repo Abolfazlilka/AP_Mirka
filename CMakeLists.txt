@@ -19,7 +19,6 @@ add_executable(linux_simulator
         src/shell/shell.cpp
         src/shell/Wildcard.cpp
 
-        src/commands/command.cpp
         src/commands/PwdCommand.cpp
         src/commands/CdCommand.cpp
         src/commands/LsCommand.cpp
@@ -64,7 +63,6 @@ add_executable(ls_test
         src/filesystem/FileSystem.cpp
         src/filesystem/PathResolver.cpp
 
-        src/commands/command.cpp
         src/commands/LsCommand.cpp
 
         src/core/context.cpp
@@ -92,7 +90,6 @@ add_executable(exit_test
         tests/ExitCommandTest.cpp
 
         src/commands/ExitCommand.cpp
-        src/commands/command.cpp
 
         src/core/context.cpp
 
@@ -110,7 +107,6 @@ add_executable(nano_test
         tests/NanoCommandTest.cpp
 
         src/commands/NanoCommand.cpp
-        src/commands/command.cpp
 
         src/core/context.cpp
 
@@ -134,7 +130,6 @@ add_executable(file_test
         src/filesystem/PathResolver.cpp
 
         src/commands/FileCommand.cpp
-        src/commands/command.cpp
 
         src/core/context.cpp
 )
@@ -146,7 +141,6 @@ add_executable(mv_test
         tests/MvCommandTest.cpp
 
         src/commands/MvCommand.cpp
-        src/commands/command.cpp
 
         src/core/context.cpp
 
@@ -163,7 +157,6 @@ target_include_directories(mv_test PRIVATE include)
 add_executable(help_test
         tests/HelpCommandTest.cpp
 
-        src/commands/command.cpp
         src/commands/HelpCommand.cpp
         src/commands/PwdCommand.cpp
 
@@ -183,7 +176,6 @@ add_executable(clear_test
         tests/ClearCommandTest.cpp
 
         src/commands/ClearCommand.cpp
-        src/commands/command.cpp
 
         src/core/context.cpp
 
@@ -200,7 +192,6 @@ add_executable(tree_test
         tests/TreeCommandTest.cpp
 
         src/commands/TreeCommand.cpp
-        src/commands/command.cpp
 
         src/core/context.cpp
 

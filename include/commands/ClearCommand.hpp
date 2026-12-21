@@ -1,7 +1,7 @@
 #pragma once
 #include <iostream>
 #include <vector>
-#include "commands/command.hpp"
+#include "Command.hpp"
 #include "core/context.hpp"
 
 class ClearCommand : public Command {

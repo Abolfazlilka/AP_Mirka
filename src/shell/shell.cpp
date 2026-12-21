@@ -1,6 +1,7 @@
 #include "shell/shell.hpp"
 #include "core/Colors.hpp"
 
+#include "commands/Command.hpp"
 #include "commands/PwdCommand.hpp"
 #include "commands/CdCommand.hpp"
 #include "commands/FileCommand.hpp"

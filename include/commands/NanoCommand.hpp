@@ -1,5 +1,5 @@
 #pragma once
-#include "commands/command.hpp"
+#include "Command.hpp"
 #include "filesystem/PathResolver.hpp"
 #include "filesystem/Directory.hpp"
 #include "filesystem/File.hpp"
