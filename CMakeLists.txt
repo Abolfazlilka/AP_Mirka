@@ -2,24 +2,49 @@ cmake_minimum_required(VERSION 3.16)
 
 project(LinuxSimulator LANGUAGES CXX)
 
+# ==================================================
+# C++ Configuration
+# ==================================================
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(linux_simulator
-        src/main.cpp
+# ==================================================
+# File System Sources
+# ==================================================
 
+set(FILESYSTEM_SOURCES
         src/filesystem/Node.cpp
         src/filesystem/File.cpp
         src/filesystem/Directory.cpp
         src/filesystem/FileSystem.cpp
         src/filesystem/PathResolver.cpp
+)
 
+# ==================================================
+# Core Sources
+# ==================================================
+
+set(CORE_SOURCES
+        src/core/context.cpp
+)
+
+# ==================================================
+# Shell Sources
+# ==================================================
+
+set(SHELL_SOURCES
         src/shell/tokenizer.cpp
         src/shell/shell.cpp
         src/shell/Wildcard.cpp
+)
 
-        src/commands/command.cpp
+# ==================================================
+# Command Sources
+# ==================================================
+
+set(COMMAND_SOURCES
         src/commands/PwdCommand.cpp
         src/commands/CdCommand.cpp
         src/commands/LsCommand.cpp
@@ -29,190 +54,129 @@ add_executable(linux_simulator
         src/commands/MvCommand.cpp
         src/commands/HelpCommand.cpp
         src/commands/ClearCommand.cpp
-
-        src/core/context.cpp
         src/commands/TreeCommand.cpp
         src/commands/HistoryCommand.cpp
 )
 
-target_include_directories(linux_simulator PRIVATE include)
+# ==================================================
+# Mirka Core Library
+# ==================================================
 
-
-add_executable(path_resolver_test
-        tests/PathResolverTest.cpp
-
-        src/filesystem/Node.cpp
-        src/filesystem/File.cpp
-        src/filesystem/Directory.cpp
-        src/filesystem/FileSystem.cpp
-        src/filesystem/PathResolver.cpp
-
-        src/commands/PwdCommand.cpp
-        src/commands/CdCommand.cpp
-
-        src/core/context.cpp
+add_library(mirka_core STATIC
+        ${FILESYSTEM_SOURCES}
+        ${CORE_SOURCES}
+        ${SHELL_SOURCES}
+        ${COMMAND_SOURCES}
 )
 
-target_include_directories(path_resolver_test PRIVATE include)
-
-
-add_executable(ls_test
-        tests/LsCommandTest.cpp
-
-        src/filesystem/Node.cpp
-        src/filesystem/File.cpp
-        src/filesystem/Directory.cpp
-        src/filesystem/FileSystem.cpp
-        src/filesystem/PathResolver.cpp
-
-        src/commands/command.cpp
-        src/commands/LsCommand.cpp
-
-        src/core/context.cpp
+target_include_directories(mirka_core PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-target_include_directories(ls_test PRIVATE include)
+# ==================================================
+# Main Executable
+# ==================================================
 
-
-add_executable(wildcard_test
-        tests/WildcardTest.cpp
-
-        src/shell/Wildcard.cpp
-
-        src/filesystem/Node.cpp
-        src/filesystem/File.cpp
-        src/filesystem/Directory.cpp
-        src/filesystem/FileSystem.cpp
-        src/filesystem/PathResolver.cpp
+add_executable(linux_simulator
+        src/main.cpp
 )
 
-target_include_directories(wildcard_test PRIVATE include)
+target_link_libraries(linux_simulator PRIVATE mirka_core)
 
+# ==================================================
+# Testing Configuration
+# ==================================================
 
-add_executable(exit_test
-        tests/ExitCommandTest.cpp
+include(CTest)
 
-        src/commands/ExitCommand.cpp
-        src/commands/command.cpp
+if(BUILD_TESTING)
 
-        src/core/context.cpp
+    # Create and register a test executable
 
-        src/filesystem/Node.cpp
-        src/filesystem/File.cpp
-        src/filesystem/Directory.cpp
-        src/filesystem/FileSystem.cpp
-        src/filesystem/PathResolver.cpp
-)
+    function(add_mirka_test target source test_name)
 
-target_include_directories(exit_test PRIVATE include)
+        add_executable(${target} ${source})
 
+        target_link_libraries(${target} PRIVATE mirka_core)
 
-add_executable(nano_test
-        tests/NanoCommandTest.cpp
+        add_test(
+                NAME ${test_name}
+                COMMAND ${target}
+        )
 
-        src/commands/NanoCommand.cpp
-        src/commands/command.cpp
+    endfunction()
 
-        src/core/context.cpp
+    # ==============================================
+    # File System Tests
+    # ==============================================
 
-        src/filesystem/Node.cpp
-        src/filesystem/File.cpp
-        src/filesystem/Directory.cpp
-        src/filesystem/FileSystem.cpp
-        src/filesystem/PathResolver.cpp
-)
+    add_mirka_test(
+            path_resolver_test
+            tests/PathResolverTest.cpp
+            PathResolverTest
+    )
 
-target_include_directories(nano_test PRIVATE include)
+    # ==============================================
+    # Shell Tests
+    # ==============================================
 
+    add_mirka_test(
+            wildcard_test
+            tests/WildcardTest.cpp
+            WildcardTest
+    )
 
-add_executable(file_test
-        tests/FileCommandTest.cpp
+    # ==============================================
+    # Command Tests
+    # ==============================================
 
-        src/filesystem/Node.cpp
-        src/filesystem/File.cpp
-        src/filesystem/Directory.cpp
-        src/filesystem/FileSystem.cpp
-        src/filesystem/PathResolver.cpp
+    add_mirka_test(
+            ls_test
+            tests/LsCommandTest.cpp
+            LsCommandTest
+    )
 
-        src/commands/FileCommand.cpp
-        src/commands/command.cpp
+    add_mirka_test(
+            exit_test
+            tests/ExitCommandTest.cpp
+            ExitCommandTest
+    )
 
-        src/core/context.cpp
-)
+    add_mirka_test(
+            nano_test
+            tests/NanoCommandTest.cpp
+            NanoCommandTest
+    )
 
-target_include_directories(file_test PRIVATE include)
+    add_mirka_test(
+            file_test
+            tests/FileCommandTest.cpp
+            FileCommandTest
+    )
 
+    add_mirka_test(
+            mv_test
+            tests/MvCommandTest.cpp
+            MvCommandTest
+    )
 
-add_executable(mv_test
-        tests/MvCommandTest.cpp
+    add_mirka_test(
+            help_test
+            tests/HelpCommandTest.cpp
+            HelpCommandTest
+    )
 
-        src/commands/MvCommand.cpp
-        src/commands/command.cpp
+    add_mirka_test(
+            clear_test
+            tests/ClearCommandTest.cpp
+            ClearCommandTest
+    )
 
-        src/core/context.cpp
-
-        src/filesystem/Node.cpp
-        src/filesystem/File.cpp
-        src/filesystem/Directory.cpp
-        src/filesystem/FileSystem.cpp
-        src/filesystem/PathResolver.cpp
-)
-
-target_include_directories(mv_test PRIVATE include)
-
-
-add_executable(help_test
-        tests/HelpCommandTest.cpp
-
-        src/commands/command.cpp
-        src/commands/HelpCommand.cpp
-        src/commands/PwdCommand.cpp
-
-        src/core/context.cpp
-
-        src/filesystem/Node.cpp
-        src/filesystem/File.cpp
-        src/filesystem/Directory.cpp
-        src/filesystem/FileSystem.cpp
-        src/filesystem/PathResolver.cpp
-)
-
-target_include_directories(help_test PRIVATE include)
-
-
-add_executable(clear_test
-        tests/ClearCommandTest.cpp
-
-        src/commands/ClearCommand.cpp
-        src/commands/command.cpp
-
-        src/core/context.cpp
-
-        src/filesystem/Node.cpp
-        src/filesystem/File.cpp
-        src/filesystem/Directory.cpp
-        src/filesystem/FileSystem.cpp
-        src/filesystem/PathResolver.cpp
-)
-
-target_include_directories(clear_test PRIVATE include)
-
-add_executable(tree_test
-        tests/TreeCommandTest.cpp
-
-        src/commands/TreeCommand.cpp
-        src/commands/command.cpp
-
-        src/core/context.cpp
-
-        src/filesystem/Node.cpp
-        src/filesystem/File.cpp
-        src/filesystem/Directory.cpp
-        src/filesystem/FileSystem.cpp
-        src/filesystem/PathResolver.cpp
-)
-
-target_include_directories(tree_test PRIVATE include)
+    add_mirka_test(
+            tree_test
+            tests/TreeCommandTest.cpp
+            TreeCommandTest
+    )
 
 
 add_executable(history_test
@@ -245,3 +209,6 @@ add_executable(history_test
 )
 
 target_include_directories(history_test PRIVATE include)
+
+endif()
+

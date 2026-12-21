@@ -264,9 +264,9 @@ void MvCommand::execute(const std::vector<std::string>& args, Context& context) 
             }
 
             if (overwriteMode == OverwriteMode::Interactive) {
-                context.getOutput() << Colors::YELLOW
+                context.getOutput() << context.color(Colors::YELLOW)
                     << "mv: overwrite '" << finalPath << "'? [Y/N] "
-                    << Colors::RESET
+                    << context.color(Colors::RESET)
                     << std::flush;
 
                 std::string answer;
@@ -310,15 +310,14 @@ void MvCommand::execute(const std::vector<std::string>& args, Context& context) 
         }
 
         if (verbose) {
-            context.getOutput() << Colors::GREEN
+            context.getOutput() << context.color(Colors::GREEN)
                                 << "renamed '" << source
                                 << "' -> '" << finalPath << "'"
-                                << Colors::RESET
+                                << context.color(Colors::RESET)
                                 << '\n';
         }
     }
 }
-
 
 std::string MvCommand::getDescription() const {
     return "Move or rename files and directories.";

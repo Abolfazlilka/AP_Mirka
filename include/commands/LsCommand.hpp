@@ -1,5 +1,5 @@
 #pragma once
-#include "command.hpp"
+#include "Command.hpp"
 
 class LsCommand : public Command {
 public:

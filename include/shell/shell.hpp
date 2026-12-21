@@ -1,6 +1,6 @@
 #pragma once
 #include "core/context.hpp"
-#include "commands/command.hpp"
+
 #include "shell/Tokenizer.hpp"
 #include "shell/Wildcard.hpp"
 #include "commands/ExitCommand.hpp"
@@ -16,7 +16,6 @@ private:
         Command *command
     );
     std::string userName = "Mirka";
-    void printBanner() const;
 
 public:
     explicit Shell(Context &context);

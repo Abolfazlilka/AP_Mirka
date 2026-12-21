@@ -31,3 +31,19 @@ void Context::addHistory(const std::string &line) {
     this->history.push_back(line);
 }
 
+bool Context::isBannerEnabled() const {
+    return bannerEnabled;
+}
+void Context::setBannerEnabled(bool enabled) {
+    bannerEnabled = enabled;
+}
+bool Context::isColorEnabled() const {
+    return colorEnabled;
+}
+void Context::setColorEnabled(bool enabled) {
+    colorEnabled = enabled;
+}
+const char* Context::color(const char* code) const {
+    return colorEnabled ? code : "";
+}
+
