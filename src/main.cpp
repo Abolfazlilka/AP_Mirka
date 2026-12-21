@@ -30,7 +30,7 @@ int main(int argc, char* argv[]) {
 #endif
 
     bool showBanner = true;
-    bool enableColor = true;
+    bool enableColor = false;
 
     for (int i = 1; i < argc; i++) {
         std::string arg = argv[i];
@@ -39,7 +39,7 @@ int main(int argc, char* argv[]) {
             showBanner = false;
         }
         else if (arg == "--color") {
-            enableColor = false;
+            enableColor = true;
         }
     }
 
