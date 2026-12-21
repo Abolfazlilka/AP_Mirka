@@ -257,7 +257,7 @@ Use `-DBUILD_TESTING=OFF` at configuration time to build without tests.
 ### Automated project inventory
 
 <!-- MIRKA:BEGIN -->
-- Command implementations: **10**
+- Command implementations: **11**
 - Registered CTest targets: **10**
 - Targets: `path_resolver_test`, `wildcard_test`, `ls_test`, `exit_test`, `nano_test`, `file_test`, `mv_test`, `help_test`, `clear_test`, `tree_test`
 <!-- MIRKA:END -->
