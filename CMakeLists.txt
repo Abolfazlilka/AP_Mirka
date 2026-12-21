@@ -196,7 +196,6 @@ add_executable(clear_test
 
 target_include_directories(clear_test PRIVATE include)
 
-
 add_executable(tree_test
         tests/TreeCommandTest.cpp
 
@@ -213,3 +212,5 @@ add_executable(tree_test
 )
 
 target_include_directories(tree_test PRIVATE include)
+
+
