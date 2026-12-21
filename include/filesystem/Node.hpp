@@ -1,5 +1,4 @@
-#ifndef NODE_HPP
-#define NODE_HPP
+#pragma once
 
 #include <cstddef>
 #include <string>
@@ -19,5 +18,3 @@ public:
 private:
     Directory* parent;
 };
-
-#endif
