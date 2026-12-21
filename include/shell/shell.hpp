@@ -16,7 +16,6 @@ private:
         Command *command
     );
     std::string userName = "Mirka";
-    void printBanner() const;
 
 public:
     explicit Shell(Context &context);

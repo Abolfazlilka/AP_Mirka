@@ -8,6 +8,7 @@ private:
     std::istream& input;
     std::ostream& output;
     bool running = true;
+    bool bannerEnabled = false;
 
 public:
     Context(
@@ -20,4 +21,6 @@ public:
     std::ostream& getOutput();
     bool isRunning() const;
     void stop();
+    bool isBannerEnabled() const;
+    void setBannerEnabled(bool enabled);
 };

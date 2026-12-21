@@ -31,6 +31,7 @@ add_executable(linux_simulator
 
         src/core/context.cpp
         src/commands/TreeCommand.cpp
+        include/core/Banner.hpp
 )
 
 target_include_directories(linux_simulator PRIVATE include)

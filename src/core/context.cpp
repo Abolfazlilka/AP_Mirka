@@ -22,3 +22,9 @@ bool Context::isRunning() const {
 void Context::stop() {
     running = false;
 }
+bool Context::isBannerEnabled() const {
+    return bannerEnabled;
+}
+void Context::setBannerEnabled(bool enabled) {
+    bannerEnabled = enabled;
+}
