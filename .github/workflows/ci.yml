@@ -1,33 +1,38 @@
 name: Mirka CI
 
 on:
-  push:
-    branches: ['**']
   pull_request:
     branches: [main]
-  workflow_dispatch:
+    types: [closed]
 
 permissions:
   contents: read
 
 jobs:
   test:
+    if: github.event.pull_request.merged == true
     name: Build and Test
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
+      # Checkout merged code
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
 
+      # Configure CMake
       - name: Configure CMake
         id: configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 
+      # Build project
       - name: Build project
         id: build
         run: cmake --build build --parallel
 
+      # Run CTest
       - name: Run tests
         id: tests
         shell: bash
@@ -35,6 +40,7 @@ jobs:
           set -o pipefail
           ctest --test-dir build --output-on-failure --no-tests=error | tee test-results.txt
 
+      # Send Telegram notification
       - name: Send Telegram report
         if: always()
         env:
@@ -45,6 +51,9 @@ jobs:
           BUILD: ${{ steps.build.outcome }}
           TESTS: ${{ steps.tests.outcome }}
           STATUS: ${{ job.status }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
         shell: python
         run: |
           import os
@@ -91,8 +100,10 @@ jobs:
               f'<b>{title}</b>',
               f'<code>{escape(repo)}</code>',
               '',
-              f"🌿 شاخه: <code>{escape(env['GITHUB_REF_NAME'])}</code>",
-              f"🔖 کامیت: <code>{env['GITHUB_SHA'][:7]}</code>",
+              f"🔀 درخواست ادغام: #{env['PR_NUMBER']}",
+              escape(env['PR_TITLE'][:160]),
+              '🌿 شاخه: <code>main</code>',
+              f"🔖 کامیت: <code>{env['MERGE_SHA'][:7]}</code>",
               '',
               '⚙️ CMake: ' + status(env['CONFIGURE']),
               '📦 Build: ' + status(env['BUILD']),
@@ -157,8 +168,8 @@ jobs:
                           'url': url
                       },
                       {
-                          'text': 'مخزن',
-                          'url': base
+                          'text': 'مشاهده درخواست ادغام',
+                          'url': base + '/pull/' + env['PR_NUMBER']
                       }
                   ]]
               }

@@ -9,7 +9,7 @@ private:
     std::ostream& output;
     bool running = true;
     bool bannerEnabled = false;
-    bool colorEnabled = true;
+    bool colorEnabled = false;
 
 public:
     Context(
