@@ -1,5 +1,4 @@
-#ifndef FILESYSTEM_HPP
-#define FILESYSTEM_HPP
+#pragma once
 #include "filesystem/Directory.hpp"
 #include <memory>
 #include <string>
@@ -19,4 +18,3 @@ private:
 
     void initialize();
 };
-#endif //FILESYSTEM_HPP

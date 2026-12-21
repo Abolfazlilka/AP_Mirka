@@ -1,5 +1,4 @@
-#ifndef FILE_HPP
-#define FILE_HPP
+#pragma once
 
 #include "filesystem/Node.hpp"
 
@@ -11,8 +10,3 @@ public:
 private:
     std::string content;
 };
-
-
-
-
-#endif

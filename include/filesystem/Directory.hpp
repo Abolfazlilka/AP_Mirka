@@ -1,5 +1,4 @@
-#ifndef DIRECTORY_HPP
-#define DIRECTORY_HPP
+#pragma once
 
 #include <string>
 #include <cstddef>
@@ -22,5 +21,3 @@ public:
 private:
     std::map<std::string, std::shared_ptr<Node>> children;
 };
-
-#endif 
