@@ -105,6 +105,10 @@ void Shell::run() {
             break;
         }
 
+        if (line.find_first_not_of(" \t\r\n") != std::string::npos) {
+            context.addHistory(line);
+        }
+
         try {
             auto tokens = Tokenizer::tokenize(line);
 

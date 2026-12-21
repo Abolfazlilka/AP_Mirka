@@ -22,3 +22,12 @@ bool Context::isRunning() const {
 void Context::stop() {
     running = false;
 }
+
+const std::vector<std::string>& Context::getHistory() const {
+    return this->history;
+}
+
+void Context::addHistory(const std::string &line) {
+    this->history.push_back(line);
+}
+
