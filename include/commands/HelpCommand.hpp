@@ -1,5 +1,5 @@
 #pragma once
-#include "command.hpp"
+#include "Command.hpp"
 #include <map>
 
 class HelpCommand : public Command {

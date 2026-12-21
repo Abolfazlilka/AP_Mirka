@@ -1,6 +1,6 @@
 #pragma once
 
-#include "commands/command.hpp"
+#include "Command.hpp"
 
 class PwdCommand : public Command {
 public:

@@ -1,5 +1,5 @@
 #pragma once
-#include "commands/command.hpp"
+#include "Command.hpp"
 #include "core/context.hpp"
 #include "filesystem/PathResolver.hpp"
 #include <stdexcept>

@@ -1,0 +1,43 @@
+name: Update README and UML
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'include/**'
+      - 'src/**'
+      - 'docs/Doxyfile'
+      - 'docs/generate_uml.py'
+      - 'docs/update_readme.py'
+      - 'CMakeLists.txt'
+      - 'README.md'
+      - '.github/workflows/readme.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mirka-docs-main
+  cancel-in-progress: false
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y doxygen graphviz
+      - name: Generate UML
+        run: |
+          doxygen docs/Doxyfile
+          python3 docs/generate_uml.py build/uml/xml docs/class-diagram.svg
+      - name: Update README inventory
+        run: python3 docs/update_readme.py
+      - name: Commit changed documentation
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md docs/class-diagram.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'docs(readme): refresh inventory and class diagram'
+          git push origin HEAD:main

@@ -1,5 +1,6 @@
 #include "commands/HelpCommand.hpp"
 #include "core/context.hpp"
+#include "core/Colors.hpp"
 #include <stdexcept>
 #include <iomanip>
 
@@ -13,14 +14,24 @@ std::string HelpCommand::getDescription() const {
 
 void HelpCommand::execute(const std::vector<std::string> &args, Context &context) {
     auto& out = context.getOutput();
+
     if (!args.empty()) {
         throw std::runtime_error("help: too many arguments");
     }
 
-    out << "Available commands:" << std::endl;
+    out << context.color(Colors::BOLD)
+        << context.color(Colors::WHITE)
+        << "Available commands:"
+        << context.color(Colors::RESET)
+        << std::endl;
 
     for (const auto& command : commands) {
-        out << std::left << std::setw(10) << command.first << command.second->getDescription() << "\n";
+        out << context.color(Colors::CYAN)
+            << std::left << std::setw(10) << command.first
+            << context.color(Colors::RESET)
+            << command.second->getDescription()
+            << "\n";
     }
+
     out << std::right;
 }

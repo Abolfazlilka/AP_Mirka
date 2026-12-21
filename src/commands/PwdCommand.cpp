@@ -2,6 +2,7 @@
 #include <stdexcept>
 
 #include "core/context.hpp"
+#include "core/Colors.hpp"
 
 void PwdCommand::execute(const std::vector<std::string>& args, Context& context) {
     if (!args.empty()) {
@@ -9,7 +10,8 @@ void PwdCommand::execute(const std::vector<std::string>& args, Context& context)
     }
 
     std::string s = context.getFileSystem().getCurrentPath();
-    context.getOutput() << s << "\n";
+
+    context.getOutput() << context.color(Colors::BOLD)<< context.color(Colors::MAGENTA)<< s<< context.color(Colors::RESET)<< "\n";
 }
 
 std::string PwdCommand::getDescription() const {

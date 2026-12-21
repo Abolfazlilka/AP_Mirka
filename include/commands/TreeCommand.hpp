@@ -2,7 +2,7 @@
 #include <memory>
 #include <ostream>
 
-#include "command.hpp"
+#include "Command.hpp"
 #include "filesystem/Directory.hpp"
 
 class TreeCommand : public Command {
@@ -11,5 +11,5 @@ public:
     std::string getDescription() const override;
 
 private:
-    void printTree(const std::shared_ptr<Directory>& directory, const std::string& prefix, std::ostream& out) const;
+    void printTree(const std::shared_ptr<Directory> &directory,const std::string &prefix,std::ostream &out,Context &context) const;
 };
